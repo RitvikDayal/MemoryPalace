@@ -33,7 +33,7 @@ flowchart LR
 **As a skill (recommended).** Copy this folder into your personal skills directory, then ask Claude Code:
 
 ```bash
-git clone <this repo's URL> ~/.claude/skills/obsidian-second-brain-setup
+git clone https://github.com/RitvikDayal/obsidian-second-brain-setup.git ~/.claude/skills/obsidian-second-brain-setup
 ```
 
 > set up my second brain in ~/SecondBrain
