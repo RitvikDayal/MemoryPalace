@@ -1,0 +1,58 @@
+{
+  "command_timeout": 5,
+  "templates_folder": "_templates",
+  "templates_pairs": [
+    [
+      "",
+      ""
+    ]
+  ],
+  "trigger_on_file_creation": true,
+  "auto_jump_to_cursor": false,
+  "enable_system_commands": false,
+  "shell_path": "",
+  "user_scripts_folder": "",
+  "enable_folder_templates": true,
+  "folder_templates": [
+    {
+      "folder": "01-daily",
+      "template": "_templates/daily.md"
+    },
+    {
+      "folder": "02-projects",
+      "template": "_templates/project-index.md"
+    },
+    {
+      "folder": "03-people",
+      "template": "_templates/person.md"
+    },
+    {
+      "folder": "04-research",
+      "template": "_templates/research.md"
+    },
+    {
+      "folder": "05-meetings",
+      "template": "_templates/meeting.md"
+    },
+    {
+      "folder": "07-session-logs",
+      "template": "_templates/session-log.md"
+    }
+  ],
+  "enable_file_templates": false,
+  "file_templates": [
+    {
+      "regex": ".*",
+      "template": ""
+    }
+  ],
+  "syntax_highlighting": true,
+  "syntax_highlighting_mobile": false,
+  "enabled_templates_hotkeys": [
+    ""
+  ],
+  "startup_templates": [
+    ""
+  ],
+  "intellisense_render": 1
+}

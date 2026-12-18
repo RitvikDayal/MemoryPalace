@@ -1,0 +1,27 @@
+# macOS / sync artefacts
+.DS_Store
+**/.DS_Store
+.fuse_hidden*
+**/.fuse_hidden*
+
+# Deletion staging (reviewed and emptied by hand; see .trash/DELETED-MANIFEST.md)
+.trash/
+
+# Local Claude Code settings (may hold machine-specific paths or credentials)
+.claude/settings.local.json
+.claude/worktrees/
+
+# Binary media: never commit audio or video into a text vault
+**/*.wav
+**/*.mp3
+**/*.m4a
+**/*.mp4
+**/*.mov
+
+# Obsidian per-device UI state
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# Derived indexes (rebuilt by the vault-query and vault-semantic-search skills)
+.vault-index.json
+.vault-embeddings.json

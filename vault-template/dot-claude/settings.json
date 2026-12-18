@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '{\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"Run the /daily skill now: create or open 01-daily/YYYY-MM-DD.md for today, read the newest 3 files in 07-session-logs/ (sorted by filename, newest first), read _state/active-tickets.md and _state/active-projects.md, then greet with a short session-start summary.\"}}'",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "VAULT=\"$CLAUDE_PROJECT_DIR\"; TODAY=$(date +%Y-%m-%d); DAILY=\"$VAULT/01-daily/$TODAY.md\"; MARK=\"session ended with pending vault changes\"; if [ -f \"$DAILY\" ] && git -C \"$VAULT\" status --porcelain 2>/dev/null | head -n1 | grep -q .; then if ! grep -q \"$MARK\" \"$DAILY\"; then echo \"- $(date +%H:%M) - $MARK (run /wrap-up for a full session log)\" >> \"$DAILY\"; fi; fi",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
