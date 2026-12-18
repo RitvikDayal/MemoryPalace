@@ -53,12 +53,17 @@ Claude asks for your name, role and timezone, copies `vault-template/` into the 
 
 `_context/preferences.md` starts with a few example rules. It grows as `/wrap-up` proposes rules from your corrections, and you approve each one.
 
+## Beyond the vault
+
+[power-user-guide/](power-user-guide/README.md) covers the rest of the setup: the status line (with a screenshot), every plugin and skill we use with install commands, and the coding, code review, brainstorming and debugging workflows, including our `pr-cycle` and `pr-review` skills.
+
 ## Layout of this kit
 
 ```
 SKILL.md          the setup instructions Claude follows
 vault-template/   the empty vault; dot-claude, dot-obsidian, dot-gitignore
                   and dot-trash become .claude, .obsidian, .gitignore and .trash
+power-user-guide/ status line, plugin and skill inventory, workflows, our PR skills
 ```
 
 Credits: the working principles in `_context/core-principles.md` follow Andrej Karpathy's notes on LLM coding pitfalls, via [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills).
