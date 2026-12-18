@@ -1,0 +1,11 @@
+# ~/.zshrc.local: secrets and machine-specific settings. Never commit or share this file.
+#   cp zshrc.local.example ~/.zshrc.local && chmod 600 ~/.zshrc.local
+#
+# Prefer the macOS Keychain over plain text where a tool allows it:
+#   security add-generic-password -a "$USER" -s github-token -w      # prompts for the value
+#   export GITHUB_TOKEN="$(security find-generic-password -a "$USER" -s github-token -w)"
+#
+# Don't export ANTHROPIC_API_KEY globally: Claude Code uses it over your claude.ai login,
+# and a stale key there breaks sign-in. Set it only for the command that needs it.
+
+# export EXAMPLE_API_KEY="..."
