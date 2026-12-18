@@ -57,6 +57,10 @@ Claude asks for your name, role and timezone, copies `vault-template/` into the 
 
 [power-user-guide/](power-user-guide/README.md) covers the rest of the setup: the status line (with a screenshot), every plugin and skill we use with install commands, and the coding, code review, brainstorming and debugging workflows, including our `pr-cycle` and `pr-review` skills.
 
+## Terminal
+
+[shell-setup/](shell-setup/README.md) is the zsh setup we run Claude Code in: Oh My Zsh with autosuggestions and syntax highlighting, an oh-my-posh prompt, lazy-loaded pyenv and nvm, and aliases for two Claude Code accounts. One script installs it.
+
 ## Layout of this kit
 
 ```
@@ -64,6 +68,7 @@ SKILL.md          the setup instructions Claude follows
 vault-template/   the empty vault; dot-claude, dot-obsidian, dot-gitignore
                   and dot-trash become .claude, .obsidian, .gitignore and .trash
 power-user-guide/ status line, plugin and skill inventory, workflows, our PR skills
+shell-setup/      zsh: Oh My Zsh, oh-my-posh prompt, fast-startup zshrc, installer
 ```
 
 Credits: the working principles in `_context/core-principles.md` follow Andrej Karpathy's notes on LLM coding pitfalls, via [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills).
