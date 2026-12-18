@@ -19,7 +19,7 @@ Run all checks from the vault root, then emit the scorecard.
 6. **Rotation due** — read `07-session-logs/_monthly/_last-run.md`; count `07-session-logs/*.md`. FLAG if any live log has a date prefix older than 21 days (weekly rotation keeps 14 days live, plus a week's slack).
 7. **Review due** — newest file in `06-references/vault-health/`. FLAG if >10 days old → suggest `/review`.
 8. **Index freshness** — `node .claude/skills/vault-query/vault-index.mjs check .` (exit 1 = stale; queries auto-rebuild, so this is informational).
-9. **Hot-context budget** — `wc -c CLAUDE.md _context/preferences.md _state/active-tickets.md _state/active-projects.md`. FLAG if `preferences.md` >8 KB (provenance belongs in [[preferences-archive]]) or the four together >45 KB.
+9. **Hot-context budget** — `wc -lc` on `CLAUDE.md` plus every file it `@`-imports (imports load in full each session), plus `_state/active-tickets.md` and `_state/active-projects.md` (read by `/daily`). FLAG if `preferences.md` >8 KB (provenance belongs in [[preferences-archive]]), the imported set is over ~200 lines, or the whole set is over 45 KB.
 
 ## Output
 

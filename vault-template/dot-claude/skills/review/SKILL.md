@@ -20,7 +20,7 @@ Keeps the vault honest. Run weekly.
 - If an issue-tracker connector (Jira, Linear, GitHub Issues) is connected, list the owner's open tickets (for Jira: `assignee = currentUser() AND status NOT IN (Done, Closed) ORDER BY updated DESC`).
 - Rewrite `_state/active-tickets.md` as the hot board, keeping its shape: `## Headline`, `## Not in the tracker (vault only)`, `## The board`. The board keeps only P0/P1 and In Progress rows.
 - Write P2/P3 and epic rows to `_state/ticket-backlog.md`. Track only the owner's own tickets.
-- Preserve every `## Not in the tracker (vault only)` entry; drop one only when its note says it is resolved.
+- Preserve every `## Not in the tracker (vault only)` entry and every entry in `_state/vault-only-followups.md`; drop one only when its note says it is resolved. Only P1-or-higher items stay in active-tickets; the rest live in `vault-only-followups.md`.
 - No tracker connected: refresh the board from the past week's session logs and daily notes instead, and say so in the report.
 
 ### 3. Refresh `_state/active-projects.md`

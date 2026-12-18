@@ -17,29 +17,23 @@
 ## Core agent principles (how to work, read every session)
 @_context/core-principles.md
 
-## Conventions
-@_context/conventions.md
+## Folder map
 @_context/folder-map.md
 
 ## Navigation
 @_context/agent-navigation.md
 
-## Session protocol
-@_context/session-protocol.md
-
----
-
-## Current state (volatile, refreshed weekly by /review)
-@_state/active-tickets.md
-@_state/active-projects.md
-
-## People and repos (refreshed monthly)
-@_context/people.md
-@_context/repos.md
-
 ---
 
 ## Load on demand (do NOT inline; read when the task needs it)
+
+Every `@` import above loads in full each session, so keep that set small (Anthropic's guidance: under about 200 lines in total). State and rosters are read on demand; `/daily`, run by the SessionStart hook, reads the two `_state` files.
+
+- **Note conventions (frontmatter, tags, file names):** `_context/conventions.md` before creating or renaming any note
+- **Session protocol (what happens at start, during and at wrap-up):** `_context/session-protocol.md`; the hooks, `/daily` and `/wrap-up` already carry it out
+- **Current state (refreshed weekly by /review):** `_state/active-tickets.md` (hot board) and `_state/active-projects.md`; follow-ups with no ticket in `_state/vault-only-followups.md`
+- **Key people:** `_context/people.md` before naming, messaging or drafting for anyone
+- **Local repos and paths:** `_context/repos.md` before any code work
 
 - **Domain-specific preferences and the stories behind rules:** `_context/preferences-archive.md`
 - **Per-project context:** `02-projects/<name>/_index.md`, then `development.md`, then specific sub-notes
