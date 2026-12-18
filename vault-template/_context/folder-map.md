@@ -2,7 +2,7 @@
 
 | Folder | What goes here |
 |--------|----------------|
-| `_context/` | Stable brain modules: identity, preferences, conventions, people, tools. Read every session. |
+| `_context/` | Stable brain modules: identity, preferences, conventions, people, tools. `CLAUDE.md` imports a small core every session; the rest is read on demand. |
 | `_state/` | Volatile state: active tickets, active projects, recently completed, to-dos. Rewritten by `/review`. |
 | `_state/todos.md` | Workday to-do list with `## Today`, `## Later`, `## Done`. Items Claude adds carry `#claude`; Claude never edits items without it. |
 | `00-inbox/` | Brain dumps, quick captures, unsorted stuff. |

@@ -1,4 +1,11 @@
 {
+  "permissions": {
+    "deny": [
+      "Bash(rm:*)",
+      "Bash(git rm:*)",
+      "Bash(unlink:*)"
+    ]
+  },
   "hooks": {
     "SessionStart": [
       {

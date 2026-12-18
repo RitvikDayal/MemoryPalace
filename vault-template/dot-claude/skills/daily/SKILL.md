@@ -44,7 +44,7 @@ tags: [daily]
 
 4. **Read `development.md` for recently active projects**: check which projects the recent session logs mention, then read their `development.md` for current working context.
 
-5. **Read `CLAUDE.md`** for active tickets and projects (it imports `_state/`).
+5. **Read `_state/active-tickets.md` and `_state/active-projects.md`** for active tickets and projects (`CLAUDE.md` does not import them).
 
 6. **Respond with a brief session start summary**:
    - What the last session was about

@@ -104,7 +104,8 @@ Check: `git status --porcelain` prints nothing and `git log --oneline` shows one
 ## Step 7: Claude Code
 
 - Skills in `.claude/skills/` and subagents in `.claude/agents/` load automatically when Claude Code runs in `$TARGET`.
-- `.claude/settings.json` holds two hooks: SessionStart asks Claude to run `/daily`; Stop adds a "pending vault changes" line to today's note when git has uncommitted work. Claude Code asks the user to trust the folder the first time; the hooks run only after that.
+- `.claude/settings.json` holds two hooks and three deny rules. SessionStart asks Claude to run `/daily`; Stop adds a "pending vault changes" line to today's note when git has uncommitted work. The deny rules block `rm`, `git rm` and `unlink`, which enforces the no-hard-delete rule instead of only asking for it. Claude Code asks the user to trust the folder the first time; the hooks run only after that.
+- Keep what loads every session small. `CLAUDE.md` and the files it `@`-imports load in full each session (Anthropic suggests under about 200 lines); state, people and repos are read on demand, and `/vault-doctor` flags the budget.
 - Optional plugin: Superpowers (brainstorming, planning and debugging skills). In Claude Code: `/plugin install superpowers@claude-plugins-official`.
 - Optional connectors, used if present and skipped if not: an issue tracker (Jira, Linear or GitHub Issues) for `/review` and `/standup`; a calendar for `/meeting-prep`. Connect them in Claude's connector settings.
 
@@ -114,6 +115,7 @@ Check: from `$TARGET`, `node .claude/skills/vault-query/vault-index.mjs summary 
 
 - **Semantic search:** install Ollama (https://ollama.com), then `ollama pull nomic-embed-text` and `node .claude/skills/vault-semantic-search/vault-embed.mjs build .`. Without it, every skill falls back to the lexical search.
 - **Sync across devices:** keep the vault in iCloud Drive, Dropbox or Google Drive, or push the git repo to a **private** remote. With Google Drive or iCloud, mark the folder "available offline": files the client evicts to the cloud can make git hang.
+- **Other AI agents (Codex, Cursor and similar):** they read `AGENTS.md`, and Claude Code reads `AGENTS.md` only when no `CLAUDE.md` exists. To share rules, put them in `AGENTS.md` and add the line `@AGENTS.md` to `CLAUDE.md`, rather than keeping two copies.
 - **Scheduled runs:** `/vault-doctor` each weekday morning and `/review` each Monday, through Claude Code's scheduled tasks (`/schedule`) or the desktop app's scheduled tasks.
 
 ## Step 9: First session and hand-off

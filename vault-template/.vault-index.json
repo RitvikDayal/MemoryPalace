@@ -1,0 +1,707 @@
+{
+ "generated_at": "2026-12-18T18:37:34.030Z",
+ "note_count": 48,
+ "total_tokens": 15434,
+ "edge_count": 14,
+ "stats": {
+  "orphans": [
+   "_context/about-me.md",
+   "_context/core-principles.md",
+   "_context/folder-map.md",
+   "_context/people.md",
+   "_context/repos.md",
+   "_context/session-protocol.md",
+   "_context/skills-index.md",
+   "_context/tech-stack.md",
+   "dot-claude/agents/vault-distiller.md",
+   "dot-claude/agents/vault-librarian.md",
+   "dot-claude/skills/brain-dump/SKILL.md",
+   "dot-claude/skills/checkpoint/SKILL.md",
+   "dot-claude/skills/daily/SKILL.md",
+   "dot-claude/skills/meeting-prep/SKILL.md",
+   "dot-claude/skills/review/SKILL.md",
+   "dot-claude/skills/rotate-session-logs/SKILL.md",
+   "dot-claude/skills/save-note/SKILL.md",
+   "dot-claude/skills/standup/SKILL.md",
+   "dot-claude/skills/vault-doctor/SKILL.md",
+   "dot-claude/skills/vault-query/SKILL.md",
+   "dot-claude/skills/vault-semantic-search/SKILL.md",
+   "dot-claude/skills/wrap-up/SKILL.md",
+   "dot-trash/DELETED-MANIFEST.md"
+  ],
+  "isolated": [
+   "01-daily/CLAUDE.md",
+   "02-projects/CLAUDE.md",
+   "03-people/_index.md",
+   "04-research/_index.md",
+   "06-references/_index.md",
+   "07-session-logs/CLAUDE.md",
+   "07-session-logs/_monthly/_last-run.md",
+   "CLAUDE.md",
+   "_context/about-me.md",
+   "_context/folder-map.md",
+   "_context/people.md",
+   "_context/skills-index.md",
+   "_context/tech-stack.md",
+   "_templates/decision.md",
+   "_templates/meeting.md",
+   "_templates/person.md",
+   "_templates/project-index.md",
+   "_templates/research.md",
+   "_templates/session-log.md",
+   "dot-claude/agents/vault-distiller.md",
+   "dot-claude/agents/vault-librarian.md",
+   "dot-claude/skills/brain-dump/SKILL.md",
+   "dot-claude/skills/daily/SKILL.md",
+   "dot-claude/skills/meeting-prep/SKILL.md",
+   "dot-claude/skills/review/SKILL.md",
+   "dot-claude/skills/rotate-session-logs/SKILL.md",
+   "dot-claude/skills/save-note/SKILL.md",
+   "dot-claude/skills/standup/SKILL.md",
+   "dot-claude/skills/vault-query/SKILL.md",
+   "dot-claude/skills/wrap-up/SKILL.md",
+   "dot-trash/DELETED-MANIFEST.md"
+  ],
+  "no_frontmatter": [
+   "01-daily/CLAUDE.md",
+   "02-projects/CLAUDE.md",
+   "07-session-logs/CLAUDE.md",
+   "CLAUDE.md",
+   "_context/about-me.md",
+   "_context/agent-navigation.md",
+   "_context/conventions.md",
+   "_context/core-principles.md",
+   "_context/folder-map.md",
+   "_context/people.md",
+   "_context/preferences-archive.md",
+   "_context/preferences.md",
+   "_context/repos.md",
+   "_context/session-protocol.md",
+   "_context/skills-index.md",
+   "_context/tech-stack.md",
+   "_state/active-projects.md",
+   "_state/active-tickets.md",
+   "_state/recently-completed.md",
+   "_state/ticket-backlog.md",
+   "_state/vault-only-followups.md",
+   "dot-trash/DELETED-MANIFEST.md"
+  ],
+  "unresolved": [
+   {
+    "source": "dot-claude/skills/rotate-session-logs/SKILL.md",
+    "target": "07-session-logs/_monthly/YYYY-MM"
+   },
+   {
+    "source": "dot-claude/skills/save-note/SKILL.md",
+    "target": "wikilinks"
+   }
+  ],
+  "ambiguous_basenames": {
+   "_index": [
+    "03-people/_index.md",
+    "04-research/_index.md",
+    "06-references/_index.md"
+   ],
+   "claude": [
+    "01-daily/CLAUDE.md",
+    "02-projects/CLAUDE.md",
+    "07-session-logs/CLAUDE.md",
+    "CLAUDE.md"
+   ],
+   "skill": [
+    "dot-claude/skills/brain-dump/SKILL.md",
+    "dot-claude/skills/checkpoint/SKILL.md",
+    "dot-claude/skills/daily/SKILL.md",
+    "dot-claude/skills/meeting-prep/SKILL.md",
+    "dot-claude/skills/review/SKILL.md",
+    "dot-claude/skills/rotate-session-logs/SKILL.md",
+    "dot-claude/skills/save-note/SKILL.md",
+    "dot-claude/skills/standup/SKILL.md",
+    "dot-claude/skills/vault-doctor/SKILL.md",
+    "dot-claude/skills/vault-query/SKILL.md",
+    "dot-claude/skills/vault-semantic-search/SKILL.md",
+    "dot-claude/skills/wrap-up/SKILL.md"
+   ]
+  }
+ },
+ "notes": {
+  "01-daily/CLAUDE.md": {
+   "path": "01-daily/CLAUDE.md",
+   "title": "CLAUDE",
+   "type": null,
+   "tags": [],
+   "mtime": 1797618263.978279,
+   "tokens": 294,
+   "has_frontmatter": false,
+   "outlinks": [],
+   "inlinks": 0
+  },
+  "02-projects/CLAUDE.md": {
+   "path": "02-projects/CLAUDE.md",
+   "title": "CLAUDE",
+   "type": null,
+   "tags": [],
+   "mtime": 1797618411.6926496,
+   "tokens": 225,
+   "has_frontmatter": false,
+   "outlinks": [],
+   "inlinks": 0
+  },
+  "03-people/_index.md": {
+   "path": "03-people/_index.md",
+   "title": "People",
+   "type": "reference",
+   "tags": [
+    "reference"
+   ],
+   "mtime": 1797618263.9975226,
+   "tokens": 46,
+   "has_frontmatter": true,
+   "outlinks": [],
+   "inlinks": 0
+  },
+  "04-research/_index.md": {
+   "path": "04-research/_index.md",
+   "title": "Research",
+   "type": "reference",
+   "tags": [
+    "reference"
+   ],
+   "mtime": 1797618264.0000231,
+   "tokens": 41,
+   "has_frontmatter": true,
+   "outlinks": [],
+   "inlinks": 0
+  },
+  "06-references/_index.md": {
+   "path": "06-references/_index.md",
+   "title": "References",
+   "type": "reference",
+   "tags": [
+    "reference"
+   ],
+   "mtime": 1797618264.0023468,
+   "tokens": 52,
+   "has_frontmatter": true,
+   "outlinks": [],
+   "inlinks": 0
+  },
+  "07-session-logs/CLAUDE.md": {
+   "path": "07-session-logs/CLAUDE.md",
+   "title": "CLAUDE",
+   "type": null,
+   "tags": [],
+   "mtime": 1797618263.9830325,
+   "tokens": 342,
+   "has_frontmatter": false,
+   "outlinks": [],
+   "inlinks": 0
+  },
+  "07-session-logs/_monthly/_last-run.md": {
+   "path": "07-session-logs/_monthly/_last-run.md",
+   "title": "Session log rotation runs",
+   "type": "reference",
+   "tags": [
+    "reference",
+    "session-log"
+   ],
+   "mtime": 1797618263.9950142,
+   "tokens": 42,
+   "has_frontmatter": true,
+   "outlinks": [],
+   "inlinks": 0
+  },
+  "CLAUDE.md": {
+   "path": "CLAUDE.md",
+   "title": "CLAUDE",
+   "type": null,
+   "tags": [],
+   "mtime": 1797619050.0827732,
+   "tokens": 683,
+   "has_frontmatter": false,
+   "outlinks": [],
+   "inlinks": 0
+  },
+  "_context/about-me.md": {
+   "path": "_context/about-me.md",
+   "title": "about-me",
+   "type": null,
+   "tags": [],
+   "mtime": 1797618250.066748,
+   "tokens": 44,
+   "has_frontmatter": false,
+   "outlinks": [],
+   "inlinks": 0
+  },
+  "_context/agent-navigation.md": {
+   "path": "_context/agent-navigation.md",
+   "title": "agent-navigation",
+   "type": null,
+   "tags": [],
+   "mtime": 1797618250.080791,
+   "tokens": 555,
+   "has_frontmatter": false,
+   "outlinks": [],
+   "inlinks": 1
+  },
+  "_context/conventions.md": {
+   "path": "_context/conventions.md",
+   "title": "conventions",
+   "type": null,
+   "tags": [],
+   "mtime": 1797618250.0765476,
+   "tokens": 408,
+   "has_frontmatter": false,
+   "outlinks": [],
+   "inlinks": 1
+  },
+  "_context/core-principles.md": {
+   "path": "_context/core-principles.md",
+   "title": "core-principles",
+   "type": null,
+   "tags": [],
+   "mtime": 1797618250.074491,
+   "tokens": 423,
+   "has_frontmatter": false,
+   "outlinks": [
+    "_context/preferences.md"
+   ],
+   "inlinks": 0
+  },
+  "_context/folder-map.md": {
+   "path": "_context/folder-map.md",
+   "title": "folder-map",
+   "type": null,
+   "tags": [],
+   "mtime": 1797618250.0788448,
+   "tokens": 423,
+   "has_frontmatter": false,
+   "outlinks": [],
+   "inlinks": 0
+  },
+  "_context/people.md": {
+   "path": "_context/people.md",
+   "title": "people",
+   "type": null,
+   "tags": [],
+   "mtime": 1797618250.084842,
+   "tokens": 41,
+   "has_frontmatter": false,
+   "outlinks": [],
+   "inlinks": 0
+  },
+  "_context/preferences-archive.md": {
+   "path": "_context/preferences-archive.md",
+   "title": "preferences-archive",
+   "type": null,
+   "tags": [],
+   "mtime": 1797618250.0719833,
+   "tokens": 61,
+   "has_frontmatter": false,
+   "outlinks": [
+    "_context/preferences.md"
+   ],
+   "inlinks": 2
+  },
+  "_context/preferences.md": {
+   "path": "_context/preferences.md",
+   "title": "preferences",
+   "type": null,
+   "tags": [],
+   "mtime": 1797618250.069164,
+   "tokens": 245,
+   "has_frontmatter": false,
+   "outlinks": [
+    "_context/preferences-archive.md",
+    "_context/conventions.md"
+   ],
+   "inlinks": 4
+  },
+  "_context/repos.md": {
+   "path": "_context/repos.md",
+   "title": "repos",
+   "type": null,
+   "tags": [],
+   "mtime": 1797618250.0869887,
+   "tokens": 41,
+   "has_frontmatter": false,
+   "outlinks": [
+    "_state/active-projects.md"
+   ],
+   "inlinks": 0
+  },
+  "_context/session-protocol.md": {
+   "path": "_context/session-protocol.md",
+   "title": "session-protocol",
+   "type": null,
+   "tags": [],
+   "mtime": 1797619013.6536856,
+   "tokens": 365,
+   "has_frontmatter": false,
+   "outlinks": [
+    "_context/preferences.md"
+   ],
+   "inlinks": 0
+  },
+  "_context/skills-index.md": {
+   "path": "_context/skills-index.md",
+   "title": "skills-index",
+   "type": null,
+   "tags": [],
+   "mtime": 1797618250.0916436,
+   "tokens": 324,
+   "has_frontmatter": false,
+   "outlinks": [],
+   "inlinks": 0
+  },
+  "_context/tech-stack.md": {
+   "path": "_context/tech-stack.md",
+   "title": "tech-stack",
+   "type": null,
+   "tags": [],
+   "mtime": 1797618250.0889874,
+   "tokens": 38,
+   "has_frontmatter": false,
+   "outlinks": [],
+   "inlinks": 0
+  },
+  "_state/active-projects.md": {
+   "path": "_state/active-projects.md",
+   "title": "active-projects",
+   "type": null,
+   "tags": [],
+   "mtime": 1797618263.9099655,
+   "tokens": 52,
+   "has_frontmatter": false,
+   "outlinks": [],
+   "inlinks": 1
+  },
+  "_state/active-tickets.md": {
+   "path": "_state/active-tickets.md",
+   "title": "active-tickets",
+   "type": null,
+   "tags": [],
+   "mtime": 1797619013.6539507,
+   "tokens": 108,
+   "has_frontmatter": false,
+   "outlinks": [
+    "_state/ticket-backlog.md",
+    "_state/recently-completed.md",
+    "_state/vault-only-followups.md"
+   ],
+   "inlinks": 1
+  },
+  "_state/recently-completed.md": {
+   "path": "_state/recently-completed.md",
+   "title": "recently-completed",
+   "type": null,
+   "tags": [],
+   "mtime": 1797618263.9148433,
+   "tokens": 38,
+   "has_frontmatter": false,
+   "outlinks": [],
+   "inlinks": 1
+  },
+  "_state/ticket-backlog.md": {
+   "path": "_state/ticket-backlog.md",
+   "title": "ticket-backlog",
+   "type": null,
+   "tags": [],
+   "mtime": 1797618263.912365,
+   "tokens": 40,
+   "has_frontmatter": false,
+   "outlinks": [],
+   "inlinks": 1
+  },
+  "_state/todos.md": {
+   "path": "_state/todos.md",
+   "title": "To-dos",
+   "type": "reference",
+   "tags": [
+    "todo"
+   ],
+   "mtime": 1797618263.9175434,
+   "tokens": 20,
+   "has_frontmatter": true,
+   "outlinks": [],
+   "inlinks": 1
+  },
+  "_state/vault-only-followups.md": {
+   "path": "_state/vault-only-followups.md",
+   "title": "vault-only-followups",
+   "type": null,
+   "tags": [],
+   "mtime": 1797619013.6540666,
+   "tokens": 68,
+   "has_frontmatter": false,
+   "outlinks": [
+    "_state/active-tickets.md"
+   ],
+   "inlinks": 1
+  },
+  "_templates/daily.md": {
+   "path": "_templates/daily.md",
+   "title": "<% tp.date.now(\"YYYY-MM-DD\") %>",
+   "type": "daily",
+   "tags": [
+    "daily"
+   ],
+   "mtime": 1797618263.9541621,
+   "tokens": 121,
+   "has_frontmatter": true,
+   "outlinks": [
+    "_state/todos.md"
+   ],
+   "inlinks": 0
+  },
+  "_templates/decision.md": {
+   "path": "_templates/decision.md",
+   "title": "Decision: <% await tp.system.prompt(\"Decision title?\") %>",
+   "type": "decision",
+   "tags": [
+    "decision"
+   ],
+   "mtime": 1797618263.9229777,
+   "tokens": 99,
+   "has_frontmatter": true,
+   "outlinks": [],
+   "inlinks": 0
+  },
+  "_templates/meeting.md": {
+   "path": "_templates/meeting.md",
+   "title": "<% await tp.system.prompt(\"Meeting topic?\") %>",
+   "type": "meeting",
+   "tags": [
+    "meeting"
+   ],
+   "mtime": 1797618263.9278755,
+   "tokens": 60,
+   "has_frontmatter": true,
+   "outlinks": [],
+   "inlinks": 0
+  },
+  "_templates/person.md": {
+   "path": "_templates/person.md",
+   "title": "<% await tp.system.prompt(\"Person's name?\") %>",
+   "type": "person",
+   "tags": [
+    "person"
+   ],
+   "mtime": 1797618263.9329066,
+   "tokens": 79,
+   "has_frontmatter": true,
+   "outlinks": [],
+   "inlinks": 0
+  },
+  "_templates/project-index.md": {
+   "path": "_templates/project-index.md",
+   "title": "<% await tp.system.prompt(\"Project name?\") %>",
+   "type": "project",
+   "tags": [
+    "project"
+   ],
+   "mtime": 1797618263.947855,
+   "tokens": 127,
+   "has_frontmatter": true,
+   "outlinks": [],
+   "inlinks": 0
+  },
+  "_templates/research.md": {
+   "path": "_templates/research.md",
+   "title": "<% await tp.system.prompt(\"Research topic?\") %>",
+   "type": "research",
+   "tags": [
+    "research"
+   ],
+   "mtime": 1797618263.9374926,
+   "tokens": 67,
+   "has_frontmatter": true,
+   "outlinks": [],
+   "inlinks": 0
+  },
+  "_templates/session-log.md": {
+   "path": "_templates/session-log.md",
+   "title": "<% tp.date.now(\"YYYY-MM-DD\") %> Session Title",
+   "type": "session-log",
+   "tags": [
+    "session-log"
+   ],
+   "mtime": 1797618263.9422529,
+   "tokens": 85,
+   "has_frontmatter": true,
+   "outlinks": [],
+   "inlinks": 0
+  },
+  "dot-claude/agents/vault-distiller.md": {
+   "path": "dot-claude/agents/vault-distiller.md",
+   "title": "vault-distiller",
+   "type": null,
+   "tags": [],
+   "mtime": 1797618276.4912188,
+   "tokens": 620,
+   "has_frontmatter": true,
+   "outlinks": [],
+   "inlinks": 0
+  },
+  "dot-claude/agents/vault-librarian.md": {
+   "path": "dot-claude/agents/vault-librarian.md",
+   "title": "vault-librarian",
+   "type": null,
+   "tags": [],
+   "mtime": 1797618276.4852438,
+   "tokens": 844,
+   "has_frontmatter": true,
+   "outlinks": [],
+   "inlinks": 0
+  },
+  "dot-claude/skills/brain-dump/SKILL.md": {
+   "path": "dot-claude/skills/brain-dump/SKILL.md",
+   "title": "SKILL",
+   "type": null,
+   "tags": [],
+   "mtime": 1797618276.4435964,
+   "tokens": 277,
+   "has_frontmatter": true,
+   "outlinks": [],
+   "inlinks": 0
+  },
+  "dot-claude/skills/checkpoint/SKILL.md": {
+   "path": "dot-claude/skills/checkpoint/SKILL.md",
+   "title": "SKILL",
+   "type": null,
+   "tags": [],
+   "mtime": 1797618292.9630575,
+   "tokens": 751,
+   "has_frontmatter": true,
+   "outlinks": [
+    "_context/preferences.md"
+   ],
+   "inlinks": 0
+  },
+  "dot-claude/skills/daily/SKILL.md": {
+   "path": "dot-claude/skills/daily/SKILL.md",
+   "title": "SKILL",
+   "type": null,
+   "tags": [],
+   "mtime": 1797619013.6542733,
+   "tokens": 605,
+   "has_frontmatter": true,
+   "outlinks": [],
+   "inlinks": 0
+  },
+  "dot-claude/skills/meeting-prep/SKILL.md": {
+   "path": "dot-claude/skills/meeting-prep/SKILL.md",
+   "title": "SKILL",
+   "type": null,
+   "tags": [],
+   "mtime": 1797618292.9681916,
+   "tokens": 528,
+   "has_frontmatter": true,
+   "outlinks": [],
+   "inlinks": 0
+  },
+  "dot-claude/skills/review/SKILL.md": {
+   "path": "dot-claude/skills/review/SKILL.md",
+   "title": "SKILL",
+   "type": null,
+   "tags": [],
+   "mtime": 1797619013.6544507,
+   "tokens": 1081,
+   "has_frontmatter": true,
+   "outlinks": [],
+   "inlinks": 0
+  },
+  "dot-claude/skills/rotate-session-logs/SKILL.md": {
+   "path": "dot-claude/skills/rotate-session-logs/SKILL.md",
+   "title": "SKILL",
+   "type": null,
+   "tags": [],
+   "mtime": 1797618276.4472623,
+   "tokens": 857,
+   "has_frontmatter": true,
+   "outlinks": [],
+   "inlinks": 0
+  },
+  "dot-claude/skills/save-note/SKILL.md": {
+   "path": "dot-claude/skills/save-note/SKILL.md",
+   "title": "SKILL",
+   "type": null,
+   "tags": [],
+   "mtime": 1797618276.4572735,
+   "tokens": 514,
+   "has_frontmatter": true,
+   "outlinks": [],
+   "inlinks": 0
+  },
+  "dot-claude/skills/standup/SKILL.md": {
+   "path": "dot-claude/skills/standup/SKILL.md",
+   "title": "SKILL",
+   "type": null,
+   "tags": [],
+   "mtime": 1797618292.973226,
+   "tokens": 376,
+   "has_frontmatter": true,
+   "outlinks": [],
+   "inlinks": 0
+  },
+  "dot-claude/skills/vault-doctor/SKILL.md": {
+   "path": "dot-claude/skills/vault-doctor/SKILL.md",
+   "title": "SKILL",
+   "type": null,
+   "tags": [],
+   "mtime": 1797619013.6546447,
+   "tokens": 696,
+   "has_frontmatter": true,
+   "outlinks": [
+    "_context/preferences-archive.md"
+   ],
+   "inlinks": 0
+  },
+  "dot-claude/skills/vault-query/SKILL.md": {
+   "path": "dot-claude/skills/vault-query/SKILL.md",
+   "title": "SKILL",
+   "type": null,
+   "tags": [],
+   "mtime": 1797618298.9236703,
+   "tokens": 1288,
+   "has_frontmatter": true,
+   "outlinks": [],
+   "inlinks": 0
+  },
+  "dot-claude/skills/vault-semantic-search/SKILL.md": {
+   "path": "dot-claude/skills/vault-semantic-search/SKILL.md",
+   "title": "SKILL",
+   "type": null,
+   "tags": [],
+   "mtime": 1797618292.9835281,
+   "tokens": 591,
+   "has_frontmatter": true,
+   "outlinks": [
+    "_context/agent-navigation.md"
+   ],
+   "inlinks": 0
+  },
+  "dot-claude/skills/wrap-up/SKILL.md": {
+   "path": "dot-claude/skills/wrap-up/SKILL.md",
+   "title": "SKILL",
+   "type": null,
+   "tags": [],
+   "mtime": 1797618276.4515605,
+   "tokens": 694,
+   "has_frontmatter": true,
+   "outlinks": [],
+   "inlinks": 0
+  },
+  "dot-trash/DELETED-MANIFEST.md": {
+   "path": "dot-trash/DELETED-MANIFEST.md",
+   "title": "DELETED-MANIFEST",
+   "type": null,
+   "tags": [],
+   "mtime": 1797618206.9159825,
+   "tokens": 55,
+   "has_frontmatter": false,
+   "outlinks": [],
+   "inlinks": 0
+  }
+ }
+}

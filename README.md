@@ -8,7 +8,8 @@ You get an empty vault with:
 - **Context Claude reads every session:** a thin `CLAUDE.md` router importing small modules: about you, learned preferences, working principles, conventions, folder map, navigation rules, session protocol, current tickets and projects.
 - **12 vault skills:** `/daily`, `/wrap-up`, `/save-note`, `/brain-dump`, `/standup`, `/meeting-prep`, `/review`, `/vault-doctor`, `/checkpoint`, `/rotate-session-logs`, `/vault-query`, `/vault-semantic-search`.
 - **2 subagents:** `vault-librarian` (finds where context lives) and `vault-distiller` (compresses long notes).
-- **Hooks:** session start runs `/daily`; session stop flags uncommitted vault changes in today's note.
+- **Hooks and guards:** session start runs `/daily`; session stop flags uncommitted vault changes in today's note; deny rules block `rm`, `git rm` and `unlink` so nothing is hard-deleted.
+- **A small always-loaded core:** only stable context is imported each session; state, people and repos are read on demand, following Anthropic's context-engineering guidance.
 - **Obsidian config:** Templater with folder templates, Dataview, Calendar and Git settings, core plugins and daily notes pre-set.
 - **Search tools:** a zero-dependency Node index for backlinks, orphans, dead links, tags and ranked full-text search; optional semantic search through a local Ollama model.
 

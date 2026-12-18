@@ -2,7 +2,7 @@
 
 ## On session start
 
-1. Read `CLAUDE.md` (loads all `_context/` and `_state/` imports).
+1. Read `CLAUDE.md` (imports the stable `_context/` modules; `_state/` is read by `/daily`, not imported).
 2. Run `/daily`: open or create today's note, read recent session logs, show a short context summary.
 3. Greet with: "Continuing from [last session context]. What are we working on?"
 

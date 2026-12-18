@@ -8,7 +8,7 @@ Refreshed by `/review` (weekly). Hot board: P0/P1 and In Progress only; everythi
 
 ## Not in the tracker (vault only)
 
-- (follow-ups and asks that have no ticket; drop one only when its note says it is resolved)
+- (P1-or-higher items with no ticket only; everything else goes to [[vault-only-followups]], which is read on demand)
 
 ## The board
 
