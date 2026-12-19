@@ -53,3 +53,10 @@ test_site_claims_match_the_kit() {
   site_text | grep -qF 'shows every step without doing it' || fail "dry-run line implies it runs the steps"
   ! site_text | grep -qF 'test-first' || fail "site credits test-first to pr-cycle/pr-review"
 }
+
+test_readme_images_exist() {
+  grep -oE '(src|srcset)="[^"]+"|!\[[^]]*\]\([^)]+\)' "$REPO/README.md" | sed -E 's/^(src|srcset)="//; s/"$//; s/^!\[[^]]*\]\(//; s/\)$//' \
+    | grep -vE '^https?:' > "$SANDBOX/imgs"
+  grep -q 'docs/assets/graph.svg' "$SANDBOX/imgs" || fail "README does not show the graph"
+  while read -r p; do [ -e "$REPO/$p" ] || fail "README image missing: $p"; done < "$SANDBOX/imgs"
+}
