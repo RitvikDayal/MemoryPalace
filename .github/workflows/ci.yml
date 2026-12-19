@@ -25,6 +25,9 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+      # The zshrc syntax test needs zsh, which Ubuntu runners lack.
+      - if: runner.os == 'Linux'
+        run: sudo apt-get install -y -qq zsh
       # macOS runs the tests under /bin/bash 3.2, the oldest bash the installer supports.
       - run: /bin/bash tests/run.sh
 

@@ -46,6 +46,7 @@ doctor_ready() {
     --version) echo "2.1.0 (Claude Code)" ;;
   esac'
   stub curl 'out=""; while [ $# -gt 0 ]; do case "$1" in -o) out=$2; shift ;; esac; shift; done; [ -n "$out" ] && echo x > "$out"; exit 0'
+  stub zsh
   for s in de-slop humanizer pr-cycle pr-review handoff; do mkdir -p "$HOME/.claude/skills/$s"; echo x > "$HOME/.claude/skills/$s/SKILL.md"; done
   MP_VAULT="$HOME/MemoryPalace" MP_NAME=T MP_ROLE="" MP_TZ=UTC
   { mod_claude; mod_vault; } > /dev/null 2>&1
