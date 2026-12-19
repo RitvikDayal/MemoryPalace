@@ -47,3 +47,9 @@ test_site_assets_exist() {
     [ -e "$SITE/${p%%[?#]*}" ] || fail "missing asset: $p"
   done || exit 1
 }
+
+test_site_claims_match_the_kit() {
+  site_text | grep -qF 'Core adds the Superpowers, Ponytail and Codex plugins plus review and writing skills' || fail "core profile line does not match manifest/core.txt"
+  site_text | grep -qF 'shows every step without doing it' || fail "dry-run line implies it runs the steps"
+  ! site_text | grep -qF 'test-first' || fail "site credits test-first to pr-cycle/pr-review"
+}
