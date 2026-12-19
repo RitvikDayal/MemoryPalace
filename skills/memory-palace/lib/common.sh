@@ -1,0 +1,109 @@
+# Shared helpers for the MemoryPalace installer. Sourced by install.sh, modules, doctor and uninstall.
+# Written for bash 3.2 (macOS /bin/bash): no associative arrays, mapfile or ${var,,}.
+
+MP_STATE="${MP_STATE:-$HOME/.memory-palace}"
+MP_RUN_ID="${MP_RUN_ID:-$(date +%Y%m%d-%H%M%S)}"
+MP_DRY_RUN="${MP_DRY_RUN:-0}"
+MP_YES="${MP_YES:-0}"
+MP_KIT="${MP_KIT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+MP_FAILURES=""
+
+if [ -t 1 ]; then MP_BOLD=$(printf '\033[1m'); MP_DIM=$(printf '\033[2m'); MP_OFF=$(printf '\033[0m'); else MP_BOLD=""; MP_DIM=""; MP_OFF=""; fi
+
+mp_step() { printf '\n%s== %s%s\n' "$MP_BOLD" "$*" "$MP_OFF"; }
+mp_info() { printf '  %s\n' "$*"; }
+mp_warn() { printf '  warning: %s\n' "$*" >&2; }
+mp_die() { printf 'error: %s\n' "$*" >&2; exit 1; }
+mp_has() { command -v "$1" >/dev/null 2>&1; }
+
+mp_os() {
+  if [ -n "${MP_OS:-}" ]; then echo "$MP_OS"; return; fi
+  case "$(uname -s)" in
+    Darwin) echo darwin ;;
+    Linux) echo linux ;;
+    *) mp_die "unsupported operating system: $(uname -s)" ;;
+  esac
+}
+
+mp_pkg() {
+  if [ -n "${MP_PKG:-}" ]; then echo "$MP_PKG"; return; fi
+  if [ "$(mp_os)" = darwin ]; then echo brew
+  elif mp_has apt-get; then echo apt
+  elif mp_has dnf; then echo dnf
+  else mp_die "unsupported package manager (MemoryPalace supports Homebrew, apt and dnf)"
+  fi
+}
+
+# Runs a command, or only prints it under --dry-run.
+mp_run() {
+  if [ "$MP_DRY_RUN" = 1 ]; then printf '%s[dry-run]%s %s\n' "$MP_DIM" "$MP_OFF" "$*"; return 0; fi
+  "$@"
+}
+
+# mp_ledger ACTION TARGET [EXTRA]: one line per change, read backwards by uninstall.sh.
+mp_ledger() {
+  [ "$MP_DRY_RUN" = 1 ] && return 0
+  mkdir -p "$MP_STATE"
+  printf '%s\t%s\t%s\n' "$1" "$2" "${3:-}" >> "$MP_STATE/ledger.tsv"
+}
+
+# mp_backup PATH: copies an existing file aside once per run and echoes where it went.
+mp_backup() {
+  local path=$1 dest
+  [ -e "$path" ] || return 0
+  dest="$MP_STATE/backups/$MP_RUN_ID$path"
+  [ -e "$dest" ] && { echo "$dest"; return 0; }
+  if [ "$MP_DRY_RUN" = 1 ]; then mp_run cp -p "$path" "$dest"; return 0; fi
+  mkdir -p "$(dirname "$dest")"
+  cp -p "$path" "$dest"
+  mp_ledger replaced "$path" "$dest"
+  echo "$dest"
+}
+
+# mp_install_file SRC DEST [MODE]: copies SRC over DEST unless identical, backing up what it replaces.
+mp_install_file() {
+  local src=$1 dest=$2 mode=${3:-} existed=0
+  if [ -e "$dest" ] && cmp -s "$src" "$dest"; then return 0; fi
+  [ -e "$dest" ] && existed=1
+  [ "$existed" = 1 ] && mp_backup "$dest" >/dev/null
+  mp_run mkdir -p "$(dirname "$dest")"
+  mp_run cp "$src" "$dest"
+  [ -n "$mode" ] && mp_run chmod "$mode" "$dest"
+  [ "$existed" = 0 ] && mp_ledger created "$dest"
+  mp_info "installed $dest"
+}
+
+# mp_confirm QUESTION DEFAULT(y|n): --yes and missing TTYs take the default, so piped runs never block.
+mp_confirm() {
+  local question=$1 default=$2 hint answer
+  if [ "$MP_YES" = 1 ] || [ "${MP_NO_TTY:-0}" = 1 ] || ! { : < /dev/tty; } 2>/dev/null; then
+    [ "$default" = y ]; return
+  fi
+  if [ "$default" = y ]; then hint="[Y/n]"; else hint="[y/N]"; fi
+  printf '  %s %s ' "$question" "$hint" > /dev/tty
+  read -r answer < /dev/tty || answer=""
+  case "${answer:-$default}" in y|Y|yes|YES|Yes) return 0 ;; *) return 1 ;; esac
+}
+
+mp_claude_dir() { echo "${CLAUDE_CONFIG_DIR:-$HOME/.claude}"; }
+
+# mp_manifest FILE: entries without comments or blank lines, with "include OTHER" expanded.
+mp_manifest() {
+  local file=$1 dir line
+  dir=$(dirname "$file")
+  while IFS= read -r line || [ -n "$line" ]; do
+    line=${line%%#*}
+    line="${line#"${line%%[![:space:]]*}"}"
+    line="${line%"${line##*[![:space:]]}"}"
+    [ -z "$line" ] && continue
+    case "$line" in
+      include\ *) mp_manifest "$dir/${line#include }" ;;
+      *) printf '%s\n' "$line" ;;
+    esac
+  done < "$file"
+}
+
+mp_failed() { MP_FAILURES="$MP_FAILURES$1
+"; mp_warn "failed: $1"; }
+mp_failures() { printf '%s' "${MP_FAILURES%
+}"; }
