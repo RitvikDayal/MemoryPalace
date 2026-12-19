@@ -1,0 +1,42 @@
+#!/bin/bash
+# End-to-end run on a real machine or container: install, health check, re-run, uninstall.
+# Usage: bash tests/e2e.sh [extra install.sh flags]. CI runs it on Ubuntu, Fedora and macOS.
+set -uo pipefail
+REPO=$(cd "$(dirname "$0")/.." && pwd)
+KIT="$REPO/skills/memory-palace"
+VAULT="$HOME/MemoryPalace"
+step() { printf '\n=== %s\n' "$*"; }
+die() { echo "E2E FAIL: $*" >&2; exit 1; }
+
+step "install"
+bash "$REPO/install.sh" --profile core --vault "$VAULT" --name "E2E Tester" --role "Tester" --timezone UTC \
+  --with shell,statusline --yes "$@" || die "install exited $?"
+export PATH="$HOME/.local/bin:$PATH"
+[ -s "$HOME/.nvm/nvm.sh" ] && . "$HOME/.nvm/nvm.sh"
+
+step "doctor"
+bash "$KIT/doctor.sh" || die "doctor reported missing items"
+
+step "re-run changes nothing"
+before=$(wc -l < "$HOME/.memory-palace/ledger.tsv")
+bash "$REPO/install.sh" --profile core --vault "$VAULT" --name "E2E Tester" --timezone UTC --with shell,statusline --yes "$@" > "$HOME/rerun.log" 2>&1 \
+  || { cat "$HOME/rerun.log"; die "re-run exited non-zero"; }
+after=$(wc -l < "$HOME/.memory-palace/ledger.tsv")
+[ "$before" = "$after" ] || die "re-run added $((after - before)) ledger lines"
+
+step "vault"
+[ -f "$VAULT/_context/about-me.md" ] && grep -q "E2E Tester" "$VAULT/_context/about-me.md" || die "vault not personalised"
+for p in templater-obsidian dataview calendar obsidian-git; do
+  [ -s "$VAULT/.obsidian/plugins/$p/main.js" ] || die "Obsidian plugin $p missing"
+done
+git -C "$VAULT" log --oneline | grep -q scaffold || die "no initial vault commit"
+
+step "shell"
+zsh -i -c 'echo shell-ok' 2>&1 | grep -q shell-ok || die "zsh did not start with the new zshrc"
+
+step "uninstall"
+bash "$KIT/uninstall.sh" --yes || die "uninstall exited $?"
+grep -q "from MemoryPalace" "$HOME/.zshrc" 2>/dev/null && die ".zshrc still ours after uninstall"
+claude plugin list --json 2>/dev/null | grep -q '"ponytail@ponytail"' && die "plugin still installed"
+[ -d "$VAULT" ] || die "uninstall touched the vault"
+echo; echo "E2E PASS"
