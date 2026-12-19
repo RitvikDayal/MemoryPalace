@@ -62,3 +62,16 @@ test_scan_history_finds_removed_line() {
   bash "$K/scan.sh" --history > /dev/null 2>&1 && fail "history hit missed"
   return 0
 }
+
+test_scan_allow_strips_only_listed_phrases() {
+  capture_env
+  printf 'ada\nbabbage\n' > "$MP_PRIVATE_TERMS"
+  export MP_SCAN_ALLOW="$SANDBOX/allow.txt"; printf '# approved\nAda Lovelace\n' > "$MP_SCAN_ALLOW"
+  ( cd "$MP_REPO" && echo "Made by Ada Lovelace" > d.md && git add d.md )
+  bash "$K/scan.sh" > "$SANDBOX/out" 2>&1 || { cat "$SANDBOX/out"; fail "approved phrase flagged"; }
+  ( cd "$MP_REPO" && echo "Ada Lovelace and Babbage" > d.md && git add d.md )
+  bash "$K/scan.sh" > /dev/null 2>&1 && fail "other term next to an approved phrase missed"
+  ( cd "$MP_REPO" && echo "ada@example.com" > d.md && git add d.md )
+  bash "$K/scan.sh" > /dev/null 2>&1 && fail "unapproved form of a term missed"
+  return 0
+}

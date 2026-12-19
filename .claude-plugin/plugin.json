@@ -3,7 +3,8 @@
   "description": "MemoryPalace: one installer for a Claude Code power-user setup on macOS or Linux - an Obsidian second-brain vault wired for Claude Code, plugins and skills in core or full profiles, PR and review workflow skills, a status line and a fast zsh terminal.",
   "version": "2.0.0",
   "author": {
-    "name": "MemoryPalace"
+    "name": "Ritvik Dayal",
+    "url": "https://github.com/RitvikDayal"
   },
   "repository": "https://github.com/RitvikDayal/MemoryPalace",
   "keywords": [

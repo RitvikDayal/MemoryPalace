@@ -1,0 +1,5 @@
+# Phrases the maintainer approved for publishing. scan.sh removes these before checking private terms.
+Ritvik Dayal
+github.com/RitvikDayal
+ritvikdayal.github.io
+ritvikr1605 at gmail dot com

@@ -8,7 +8,7 @@ Thanks for helping. Issues and pull requests are welcome.
 - **Every change to a user's machine is reversible.** Write files through `mp_install_file` (backs up what it replaces), record anything else with `mp_ledger`, and make sure `uninstall.sh` can undo it. Never delete a user's file: move it aside.
 - **Re-running is safe.** A second run of the installer must change nothing. The tests check this.
 - **`--dry-run` changes nothing.** Run commands through `mp_run`.
-- **No personal data.** No real names, home-folder paths, company words or tokens in files or commits. `scan.sh` checks paths and token shapes in CI; maintainers also run it with their own private terms list.
+- **No personal data.** No real names, home-folder paths, company words or tokens in files or commits. The one exception is the maintainer's name, links and contact listed in `skills/memory-palace/scan-allow.txt`. `scan.sh` checks paths and token shapes in CI; maintainers also run it with their own private terms list.
 
 ## Layout
 
