@@ -3,3 +3,6 @@
 
 marketplace understand-anything Lum1104/Understand-Anything
 plugin understand-anything@understand-anything 2.7.5
+
+# Copied by hand on the maintainer machine, so capture.sh cannot see its source.
+skill vercel-labs/agent-skills vercel-react-best-practices
