@@ -1,0 +1,75 @@
+load_common() { . "$K/lib/common.sh"; }
+
+test_run_dry_run_changes_nothing() {
+  load_common; MP_DRY_RUN=1
+  out=$(mp_run touch "$HOME/x")
+  assert_no_file "$HOME/x"
+  assert_eq "$out" "[dry-run] touch $HOME/x"
+}
+
+test_install_file_twice_is_one_change() {
+  load_common
+  echo hello > "$SANDBOX/src"
+  mp_install_file "$SANDBOX/src" "$HOME/dir/file"
+  mp_install_file "$SANDBOX/src" "$HOME/dir/file"
+  assert_eq "$(cat "$HOME/dir/file")" hello
+  assert_eq "$(count_lines "$MP_STATE/ledger.tsv")" 1 "ledger lines"
+  assert_no_file "$MP_STATE/backups"
+}
+
+test_install_file_backs_up_existing() {
+  load_common
+  echo original > "$HOME/f"; echo new > "$SANDBOX/src"
+  mp_install_file "$SANDBOX/src" "$HOME/f"
+  assert_eq "$(cat "$HOME/f")" new
+  backup=$(find "$MP_STATE/backups" -type f)
+  assert_eq "$(echo "$backup" | wc -l | tr -d ' ')" 1 "backup count"
+  assert_eq "$(cat "$backup")" original
+  assert_contains "$MP_STATE/ledger.tsv" "replaced	$HOME/f"
+}
+
+test_install_file_mode() {
+  load_common
+  echo s > "$SANDBOX/src"
+  mp_install_file "$SANDBOX/src" "$HOME/secret" 600
+  assert_eq "$(ls -l "$HOME/secret" | cut -c1-10)" "-rw-------"
+}
+
+test_confirm_without_tty_returns_default_fast() {
+  load_common; MP_YES=0
+  start=$(date +%s)
+  mp_confirm "Install?" n < /dev/null && fail "default n returned yes"
+  mp_confirm "Install?" y < /dev/null || fail "default y returned no"
+  [ $(( $(date +%s) - start )) -le 1 ] || fail "confirm blocked"
+}
+
+test_confirm_yes_flag_uses_default() {
+  load_common; MP_YES=1
+  mp_confirm "Change shell?" n && fail "--yes must not turn on a default-no"
+  mp_confirm "Install?" y || fail "--yes should accept default-yes"
+}
+
+test_manifest_expands_includes_and_drops_comments() {
+  load_common
+  mkdir -p "$SANDBOX/m"
+  printf '# core\nplugin a@m\n\n  skill o/r *   # trailing\n' > "$SANDBOX/m/core.txt"
+  printf 'include core.txt\nplugin b@m\n' > "$SANDBOX/m/full.txt"
+  out=$(mp_manifest "$SANDBOX/m/full.txt")
+  assert_eq "$out" "plugin a@m
+skill o/r *
+plugin b@m"
+}
+
+test_claude_dir_honours_env() {
+  load_common
+  assert_eq "$(mp_claude_dir)" "$HOME/.claude"
+  CLAUDE_CONFIG_DIR="$HOME/other"
+  assert_eq "$(mp_claude_dir)" "$HOME/other"
+}
+
+test_failures_are_collected() {
+  load_common
+  mp_failed "plugin x"; mp_failed "skill y"
+  assert_eq "$(mp_failures)" "plugin x
+skill y"
+}
