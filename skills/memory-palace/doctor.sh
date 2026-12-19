@@ -84,7 +84,7 @@ mp_step "Status line (optional)"
 script="$(mp_claude_dir)/statusline-command.sh"
 if [ -f "$script" ]; then
   sample='{"model":{"display_name":"Opus"},"context_window":{"context_window_size":200000,"current_usage":{"input_tokens":1}}}'
-  check "status line script runs" "printf '%s' '$sample' | bash '$script' | grep -q Opus"
+  check "status line script runs" "printf '%s' '$sample' | bash '$script' | grep Opus"
   check "status line enabled in settings.json" "jq -e '.statusLine.command | test(\"statusline-command.sh\")' '$(mp_claude_dir)/settings.json'"
 else
   row SKIP "status line not installed (add it with: install.sh --only statusline)"

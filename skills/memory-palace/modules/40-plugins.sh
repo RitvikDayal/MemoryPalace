@@ -9,14 +9,14 @@ mod_plugins() {
   while read -r kind a b rest; do
     case "$kind" in
       marketplace)
-        printf '%s\n' "$markets" | grep -qxF "$a" && continue
+        grep -qxF "$a" <<< "$markets" && continue
         if mp_run claude plugin marketplace add "$b" > "$log" 2>&1; then
           mp_ledger marketplace "$a"; mp_info "added marketplace $a ($b)"
         else
           sed 's/^/    /' "$log" >&2; mp_failed "marketplace $a ($b)"
         fi ;;
       plugin)
-        if printf '%s\n' "$installed" | grep -qxF "$a"; then mp_info "$a already installed"; continue; fi
+        if grep -qxF "$a" <<< "$installed"; then mp_info "$a already installed"; continue; fi
         if mp_run claude plugin install "$a" --scope user > "$log" 2>&1; then
           mp_ledger plugin "$a"; mp_info "installed $a"
         else

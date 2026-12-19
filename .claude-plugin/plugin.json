@@ -1,8 +1,19 @@
 {
   "name": "memory-palace",
-  "description": "MemoryPalace: set up an Obsidian second brain wired for Claude Code, plus the power-user layer (status line, plugins, PR and review workflows) and a fast zsh terminal.",
-  "version": "1.0.0",
-  "author": { "name": "MemoryPalace" },
+  "description": "MemoryPalace: one installer for a Claude Code power-user setup on macOS or Linux - an Obsidian second-brain vault wired for Claude Code, plugins and skills in core or full profiles, PR and review workflow skills, a status line and a fast zsh terminal.",
+  "version": "2.0.0",
+  "author": {
+    "name": "MemoryPalace"
+  },
   "repository": "https://github.com/RitvikDayal/MemoryPalace",
-  "keywords": ["obsidian", "second-brain", "memory", "vault", "workflow"]
+  "keywords": [
+    "obsidian",
+    "second-brain",
+    "memory",
+    "vault",
+    "installer",
+    "dotfiles",
+    "workflow"
+  ],
+  "license": "MIT"
 }

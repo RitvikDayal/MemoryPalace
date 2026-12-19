@@ -30,8 +30,8 @@ grep -v '^[[:space:]]*#' "$MANIFEST_DIR/exclude.txt" 2>/dev/null | sed '/^[[:spa
 
 # keep LINE: 0 when the line may go into the public manifest.
 keep() {
-  [ -s "$excl" ] && printf '%s\n' "$1" | grep -qEf "$excl" && return 1
-  printf '%s\n' "$1" | grep -qiFf "$terms" && return 1
+  [ -s "$excl" ] && grep -qEf "$excl" <<< "$1" && return 1
+  grep -qiFf "$terms" <<< "$1" && return 1
   return 0
 }
 
@@ -59,7 +59,7 @@ while IFS="$(printf '\t')" read -r id version; do
   case " $markets " in *" ${id#*@} "*) ;; *) continue ;; esac
   awk -v i="$id" '$1 == "plugin" && $2 == i { f = 1 } END { exit !f }' "$have" && continue
   # Some marketplaces report a commit hash as the version; only real version numbers are worth showing.
-  printf '%s' "$version" | grep -qE '^[0-9]+\.[0-9]+' || version=""
+  grep -qE '^[0-9]+\.[0-9]+' <<< "$version" || version=""
   line="plugin $id${version:+ $version}"
   keep "$line" && echo "$line" >> "$out"
 done <<EOF
@@ -69,7 +69,7 @@ EOF
 # Skills from the skills CLI lock: owner/repo sources only, public, not in core or extras.
 if [ -f "$SKILL_LOCK" ]; then
   while IFS="$(printf '\t')" read -r source count names; do
-    printf '%s' "$source" | grep -qE '^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$' || continue
+    grep -qE '^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$' <<< "$source" || continue
     if [ "$count" -ge "$STAR_THRESHOLD" ]; then
       lines="skill $source *"
     else

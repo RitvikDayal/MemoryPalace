@@ -2,6 +2,7 @@
 
 shell_packages_mac() {
   local missing="" t
+  mp_has brew || { mp_warn "Homebrew is needed for the terminal part: run the full installer once, or install it from https://brew.sh"; return 1; }
   for t in oh-my-posh fzf pyenv; do mp_has "$t" || missing="$missing $t"; done
   brew list --versions pyenv-virtualenv >/dev/null 2>&1 || missing="$missing pyenv-virtualenv"
   # shellcheck disable=SC2086
