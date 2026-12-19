@@ -92,6 +92,31 @@ mp_install_nvm() {
   mp_ledger created "$HOME/.nvm"
 }
 
+# mp_settings_set_if_absent KEY JSON: adds a top-level key to Claude's settings.json, never replacing one the user set.
+# Returns 3 when the key already exists. Claude rewrites this file itself, so uninstall removes the key, not the file.
+mp_settings_set_if_absent() {
+  local key=$1 value=$2 file tmp
+  file="$(mp_claude_dir)/settings.json"
+  if [ -f "$file" ] && jq -e --arg k "$key" 'has($k)' "$file" >/dev/null 2>&1; then
+    mp_warn "$key is already set in $file; left as it is"
+    return 3
+  fi
+  if [ "$MP_DRY_RUN" = 1 ]; then mp_run jq --arg k "$key" --argjson v "$value" '.[$k] = $v' "$file"; return 0; fi
+  mkdir -p "$(dirname "$file")"
+  if [ -f "$file" ]; then
+    mkdir -p "$MP_STATE/backups/$MP_RUN_ID$(dirname "$file")"
+    cp -p "$file" "$MP_STATE/backups/$MP_RUN_ID$file"
+  else
+    echo '{}' > "$file"
+  fi
+  tmp=$(mktemp)
+  # cat, not mv, so a symlinked settings.json (dotfiles repos) stays a symlink.
+  jq --arg k "$key" --argjson v "$value" '.[$k] = $v' "$file" > "$tmp" && cat "$tmp" > "$file"
+  rm -f "$tmp"
+  mp_ledger setkey "$file" "$key|$(printf '%s' "$value" | jq -c .)"
+  mp_info "set $key in $file"
+}
+
 mp_claude_dir() { echo "${CLAUDE_CONFIG_DIR:-$HOME/.claude}"; }
 
 # mp_manifest FILE: entries without comments or blank lines, with "include OTHER" expanded.

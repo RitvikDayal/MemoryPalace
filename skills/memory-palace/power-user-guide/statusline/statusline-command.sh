@@ -94,7 +94,7 @@ remain_comma=$(format_commas $(( size - current )))
 
 # Check thinking status
 thinking_on=false
-settings_path="$HOME/.claude/settings.json"
+settings_path="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json"
 if [ -f "$settings_path" ]; then
     thinking_val=$(jq -r '.alwaysThinkingEnabled // false' "$settings_path" 2>/dev/null)
     [ "$thinking_val" = "true" ] && thinking_on=true
@@ -142,7 +142,7 @@ get_oauth_token() {
     fi
 
     # 3. Linux credentials file
-    local creds_file="${HOME}/.claude/.credentials.json"
+    local creds_file="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/.credentials.json"
     if [ -f "$creds_file" ]; then
         token=$(jq -r '.claudeAiOauth.accessToken // empty' "$creds_file" 2>/dev/null)
         if [ -n "$token" ] && [ "$token" != "null" ]; then
@@ -330,14 +330,14 @@ if [ -n "$usage_data" ] && echo "$usage_data" | jq -e . >/dev/null 2>&1; then
     col3_bar=""
     col3_reset=""
     # Last real reading, kept so the column survives extra usage being switched off
-    extra_last="$HOME/.claude/statusline-extra-last.json"
+    extra_last="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/statusline-extra-last.json"
     extra_enabled=$(echo "$usage_data" | jq -r '.extra_usage.is_enabled // false')
     if [ "$extra_enabled" = "true" ]; then
         extra_pct=$(echo "$usage_data" | jq -r '.extra_usage.utilization // 0' | awk '{printf "%.0f", $1}')
         extra_used=$(echo "$usage_data" | jq -r '.extra_usage.used_credits // 0' | awk '{printf "%.2f", $1/100}')
         extra_limit=$(echo "$usage_data" | jq -r '.extra_usage.monthly_limit // 0' | awk '{printf "%.2f", $1/100}')
         # Next month 1st for reset date (macOS compatible)
-        extra_reset=$(date -v+1m -v1d +"%b %-d" | tr '[:upper:]' '[:lower:]')
+        extra_reset=$( (date -v+1m -v1d +"%b %-d" 2>/dev/null || date -d "$(date +%Y-%m-01) +1 month" +"%b %-d") | tr '[:upper:]' '[:lower:]')
         jq -n --arg p "$extra_pct" --arg u "$extra_used" --arg l "$extra_limit" --arg r "$extra_reset" \
             '{pct:$p, used:$u, limit:$l, reset:$r}' > "$extra_last" 2>/dev/null
     else
@@ -352,7 +352,7 @@ if [ -n "$usage_data" ] && echo "$usage_data" | jq -e . >/dev/null 2>&1; then
             # Credits used up: full red bar; the API sends no amounts then, so use the last limit if known
             extra_pct=100
             if [ -n "$extra_limit" ]; then extra_used=$extra_limit; else extra_used="used up"; fi
-            extra_reset=$(date -v+1m -v1d +"%b %-d" | tr '[:upper:]' '[:lower:]')
+            extra_reset=$( (date -v+1m -v1d +"%b %-d" 2>/dev/null || date -d "$(date +%Y-%m-01) +1 month" +"%b %-d") | tr '[:upper:]' '[:lower:]')
             extra_color=$red
         fi
     fi
