@@ -1,0 +1,11 @@
+{
+  "name": "memory-palace",
+  "owner": { "name": "MemoryPalace" },
+  "plugins": [
+    {
+      "name": "memory-palace",
+      "source": "./",
+      "description": "Set up an Obsidian second brain wired for Claude Code, plus the power-user layer and a fast zsh terminal."
+    }
+  ]
+}
