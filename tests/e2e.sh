@@ -22,7 +22,10 @@ before=$(wc -l < "$HOME/.memory-palace/ledger.tsv")
 bash "$REPO/install.sh" --profile core --vault "$VAULT" --name "E2E Tester" --timezone UTC --with shell,statusline --yes "$@" > "$HOME/rerun.log" 2>&1 \
   || { cat "$HOME/rerun.log"; die "re-run exited non-zero"; }
 after=$(wc -l < "$HOME/.memory-palace/ledger.tsv")
-[ "$before" = "$after" ] || die "re-run added $((after - before)) ledger lines"
+if [ "$before" != "$after" ]; then
+  tail -n +"$((before + 1))" "$HOME/.memory-palace/ledger.tsv"; tail -40 "$HOME/rerun.log"
+  die "re-run added $((after - before)) ledger lines"
+fi
 
 step "vault"
 [ -f "$VAULT/_context/about-me.md" ] && grep -q "E2E Tester" "$VAULT/_context/about-me.md" || die "vault not personalised"

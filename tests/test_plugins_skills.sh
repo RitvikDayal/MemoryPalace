@@ -41,14 +41,15 @@ test_skills_installed_once_and_own_skill_kept() {
   assert_contains "$MP_STUB_LOG" "npx -y skills add isatimur/de-slop --skill de-slop -g -a claude-code -y"
   assert_eq "$(cat "$HOME/.claude/skills/pr-cycle/SKILL.md")" mine
   assert_file "$HOME/.claude/skills/handoff/SKILL.md"
-  mkdir -p "$HOME/.agents"; echo '{"skills":{"de-slop":{"source":"isatimur/de-slop"},"humanizer":{"source":"blader/humanizer"}}}' > "$HOME/.agents/.skill-lock.json"
+  mkdir -p "$HOME/.agents" "$HOME/.claude/skills/de-slop" "$HOME/.claude/skills/humanizer"
+  echo '{"skills":{"de-slop":{"source":"isatimur/de-slop"},"humanizer":{"source":"blader/humanizer"}}}' > "$HOME/.agents/.skill-lock.json"
   : > "$MP_STUB_LOG"; mod_skills > /dev/null 2>&1
   assert_not_contains "$MP_STUB_LOG" "skills add"
 }
 
 test_star_skill_checks_lock_by_source() {
   ps_env; MP_PROFILE=full
-  mkdir -p "$HOME/.agents"; echo '{"skills":{"polish":{"source":"pbakaus/impeccable"}}}' > "$HOME/.agents/.skill-lock.json"
+  mkdir -p "$HOME/.agents" "$HOME/.claude/skills/polish"; echo '{"skills":{"polish":{"source":"pbakaus/impeccable"}}}' > "$HOME/.agents/.skill-lock.json"
   mod_skills > /dev/null 2>&1
   assert_not_contains "$MP_STUB_LOG" "skills add pbakaus/impeccable"
   assert_contains "$MP_STUB_LOG" "skills add vercel-labs/skills --skill find-skills"
@@ -62,4 +63,20 @@ test_installer_commands_cannot_eat_the_manifest() {
   assert_contains "$MP_STUB_LOG" "plugin install codex@openai-codex"
   assert_contains "$MP_STUB_LOG" "skills add blader/humanizer"
   assert_file "$HOME/.claude/skills/handoff/SKILL.md"
+}
+
+test_skill_in_lock_but_not_in_target_dir_is_installed() {
+  ps_env; export CLAUDE_CONFIG_DIR="$HOME/.claude-second"
+  mkdir -p "$HOME/.agents" "$HOME/.claude/skills/de-slop"
+  echo '{"skills":{"de-slop":{"source":"isatimur/de-slop"}}}' > "$HOME/.agents/.skill-lock.json"
+  mod_skills > /dev/null 2>&1
+  assert_contains "$MP_STUB_LOG" "skills add isatimur/de-slop"
+}
+
+test_rerun_does_not_warn_about_our_own_skills() {
+  ps_env
+  mod_skills > /dev/null 2>&1
+  out=$(mod_skills 2>&1)
+  echo "$out" | grep -q "kept yours" && fail "warned about skills we installed: $out"
+  return 0
 }
