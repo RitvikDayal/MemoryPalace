@@ -91,3 +91,12 @@ test_settings_key_already_ours_is_quiet() {
   echo "$out" | grep -q "warning" && fail "warned about our own value: $out"
   return 0
 }
+
+test_settings_invalid_json_fails_without_ledger() {
+  load_common
+  mkdir -p "$HOME/.claude"; echo '{ not json' > "$HOME/.claude/settings.json"
+  mp_settings_set_if_absent statusLine '{"type":"command"}' > /dev/null 2>&1 && fail "should fail on invalid JSON"
+  assert_eq "$(cat "$HOME/.claude/settings.json")" '{ not json' "file untouched"
+  [ -f "$MP_STATE/ledger.tsv" ] && assert_not_contains "$MP_STATE/ledger.tsv" setkey
+  return 0
+}

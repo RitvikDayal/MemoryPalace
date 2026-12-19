@@ -38,7 +38,8 @@ install_obsidian_linux() {
   [ -n "$url" ] || { mp_warn "could not find an Obsidian AppImage; install Obsidian from https://obsidian.md"; return 1; }
   mp_run mkdir -p "$HOME/.local/bin" "$HOME/.local/share/applications"
   mp_run curl -fsSL -o "$dest" "$url" && mp_run chmod +x "$dest" && mp_ledger created "$dest"
-  if [ "$MP_DRY_RUN" = 0 ]; then
+  # An existing menu entry is the user's; leave it alone.
+  if [ "$MP_DRY_RUN" = 0 ] && [ ! -e "$HOME/.local/share/applications/obsidian.desktop" ]; then
     printf '[Desktop Entry]\nName=Obsidian\nExec=%s %%u\nType=Application\nCategories=Office;\nMimeType=x-scheme-handler/obsidian;\n' "$dest" \
       > "$HOME/.local/share/applications/obsidian.desktop"
     mp_ledger created "$HOME/.local/share/applications/obsidian.desktop"
