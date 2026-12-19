@@ -1,0 +1,13 @@
+# Extended regexes, one per line, matched against captured manifest lines.
+# Anything matching never enters full.txt. Keep company names out of this public file:
+# put private patterns in ~/.config/memory-palace/private-terms.txt instead, which capture.sh also applies.
+
+# Company-only or account-bound plugins
+^plugin (slack|pagerduty|data)@
+# Language servers: users add the one for their language
+^plugin [a-z-]+-lsp@
+# Runs a background worker; documented as optional
+^plugin claude-mem@
+^marketplace thedotmack
+# Installed per project, documented instead
+^plugin (context7|serena|hookify|feature-dev|commit-commands|code-review|code-simplifier|claude-md-management|skill-creator)@
