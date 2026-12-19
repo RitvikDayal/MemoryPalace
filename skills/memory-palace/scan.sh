@@ -19,7 +19,8 @@ esac
 # Placeholder folder names that docs may show.
 GENERIC='(/Users|/home)/(you|your-name|USER|runner|linuxbrew)/'
 PATTERNS='(/Users|/home)/[A-Za-z0-9._-]+/|sk-ant-[A-Za-z0-9_-]{8,}|xox[abpr]-[A-Za-z0-9-]{8,}|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY'
-# The repo's own GitHub owner appears in its install URLs; read it from the remote rather than listing it here.
+# The repo's own GitHub owner appears in its install URLs and, as a no-reply address, in commit authors;
+# read it from the remote rather than listing it here.
 OWNER=$(git -C "$REPO" remote get-url origin 2>/dev/null | sed -nE 's#.*github\.com[:/]([^/]+)/.*#\1#p')
 terms=$(mktemp)
 if [ -s "$TERMS" ]; then
@@ -28,7 +29,7 @@ else
   echo "note: no private terms file at $TERMS; checking paths and tokens only" >&2
 fi
 
-own() { if [ -n "$OWNER" ]; then grep -vF "$OWNER/" || true; else cat; fi; }
+own() { if [ -n "$OWNER" ]; then grep -vF -e "$OWNER/" -e "+$OWNER@users.noreply.github.com" || true; else cat; fi; }
 filter() { grep -v 'mp-scan: allow' | grep -vE "$GENERIC" | own || true; }
 hits=$(mktemp)
 {
