@@ -37,7 +37,8 @@ mp_pkg() {
 # Runs a command, or only prints it under --dry-run.
 mp_run() {
   if [ "$MP_DRY_RUN" = 1 ]; then printf '%s[dry-run]%s %s\n' "$MP_DIM" "$MP_OFF" "$*"; return 0; fi
-  "$@"
+  # No stdin: modules call this inside `while read` loops over the manifest, and tools like npx would swallow it.
+  "$@" < /dev/null
 }
 
 # mp_ledger ACTION TARGET [EXTRA]: one line per change, read backwards by uninstall.sh.

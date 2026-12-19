@@ -65,7 +65,8 @@ mod_shell() {
     */zsh) ;;
     *)
       if [ "$MP_YES" = 0 ] && [ -n "$zsh_path" ] && mp_confirm "Make zsh your login shell (chsh -s $zsh_path)?" n; then
-        mp_run chsh -s "$zsh_path"
+        # chsh asks for the user's password, so it gets the terminal instead of going through mp_run.
+        if [ "$MP_DRY_RUN" = 1 ]; then mp_run chsh -s "$zsh_path"; else chsh -s "$zsh_path" < /dev/tty; fi
       else
         mp_info "to make zsh your login shell later: chsh -s ${zsh_path:-\$(command -v zsh)}"
       fi ;;
