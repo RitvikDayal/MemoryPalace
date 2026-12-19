@@ -1,0 +1,6 @@
+# Obsidian community plugins installed into the vault: ID OWNER/REPO VERSION (the release tag).
+# Their settings ship in vault-template/dot-obsidian/plugins/ID/data.json. Versions are the ones the settings were tested with.
+templater-obsidian SilentVoid13/Templater 2.18.1
+dataview blacksmithgu/obsidian-dataview 0.5.68
+calendar liamcain/obsidian-calendar-plugin 1.5.10
+obsidian-git Vinzent03/obsidian-git 2.38.0

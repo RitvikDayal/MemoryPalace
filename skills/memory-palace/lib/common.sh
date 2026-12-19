@@ -117,6 +117,15 @@ mp_settings_set_if_absent() {
   mp_info "set $key in $file"
 }
 
+# mp_ask QUESTION DEFAULT: echoes the typed answer, or DEFAULT under --yes or without a TTY.
+mp_ask() {
+  local answer=""
+  if [ "$MP_YES" = 1 ] || [ "${MP_NO_TTY:-0}" = 1 ] || ! { : < /dev/tty; } 2>/dev/null; then echo "$2"; return; fi
+  printf '  %s [%s] ' "$1" "$2" > /dev/tty
+  read -r answer < /dev/tty || answer=""
+  echo "${answer:-$2}"
+}
+
 mp_claude_dir() { echo "${CLAUDE_CONFIG_DIR:-$HOME/.claude}"; }
 
 # mp_manifest FILE: entries without comments or blank lines, with "include OTHER" expanded.
