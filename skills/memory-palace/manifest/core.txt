@@ -1,0 +1,18 @@
+# Core profile: the daily drivers. Hand-curated; capture.sh never edits this file.
+# Lines: marketplace NAME OWNER/REPO | plugin ID@MARKETPLACE [maintainer-version] | skill OWNER/REPO NAME|* | ownskill NAME
+# Marketplaces come before the plugins that need them.
+
+marketplace claude-plugins-official anthropics/claude-plugins-official
+marketplace ponytail DietrichGebert/ponytail
+marketplace openai-codex openai/codex-plugin-cc
+
+plugin superpowers@claude-plugins-official 7.0.2
+plugin ponytail@ponytail 5.3.3
+plugin codex@openai-codex 1.0.3
+
+skill isatimur/de-slop de-slop
+skill blader/humanizer humanizer
+
+ownskill pr-cycle
+ownskill pr-review
+ownskill handoff

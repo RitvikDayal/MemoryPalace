@@ -1,0 +1,5 @@
+# Hand-kept additions to the full profile that capture.sh must not overwrite,
+# for example a public upstream where the maintainer runs a private fork.
+
+marketplace understand-anything Lum1104/Understand-Anything
+plugin understand-anything@understand-anything 2.7.5
