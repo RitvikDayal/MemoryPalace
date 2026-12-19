@@ -24,7 +24,7 @@ case "$(uname -m)" in aarch64|arm64) a=aarch64 ;; *) a=x86_64 ;; esac
 curl -fsSL -o /usr/local/bin/agg "https://github.com/asciinema/agg/releases/download/v1.5.0/agg-$a-unknown-linux-gnu"
 chmod +x /usr/local/bin/agg
 cd /root
-asciinema rec -q --idle-time-limit 2 --cols 100 --rows 30 -c "bash /tools/demo-session.sh" /out/demo.cast
+asciinema rec -q --overwrite --idle-time-limit 2 --cols 100 --rows 30 -c "bash /tools/demo-session.sh" /out/demo.cast
 agg --theme "$THEME" --speed 2 --font-size 14 /out/demo.cast /out/demo.gif
 '
 ls -l "$OUT/demo.cast" "$OUT/demo.gif"
