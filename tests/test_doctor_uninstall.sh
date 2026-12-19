@@ -65,3 +65,36 @@ test_doctor_fails_on_missing_plugin() {
   MP_OBSIDIAN_APP="$SANDBOX" bash "$K/doctor.sh" > "$SANDBOX/out" 2>&1 && fail "doctor should fail"
   grep "MISSING" "$SANDBOX/out" | grep -q "ponytail@ponytail" || fail "missing plugin not named"
 }
+
+test_uninstall_keeps_failed_entries_for_retry() {
+  du_install
+  stub claude 'case "$*" in "plugin list --json") echo "[{\"id\":\"foo@bar\",\"scope\":\"user\"}]" ;; *uninstall*) exit 1 ;; esac'
+  printf 'plugin\tfoo@bar\t\n' >> "$MP_STATE/ledger.tsv"
+  bash "$K/uninstall.sh" --yes > "$SANDBOX/out" 2>&1 && fail "should report the failure"
+  cmp -s "$HOME/.zshrc" "$SANDBOX/zshrc.orig" || fail "other entries not undone"
+  assert_eq "$(cat "$MP_STATE/ledger.tsv")" "$(printf 'plugin\tfoo@bar\t')" "only the failed entry stays"
+}
+
+test_uninstall_plugin_already_gone_counts_as_done() {
+  du_install
+  stub claude 'case "$*" in "plugin list --json") echo "[]" ;; *uninstall*) exit 1 ;; esac'
+  printf 'plugin\tfoo@bar\t\n' >> "$MP_STATE/ledger.tsv"
+  bash "$K/uninstall.sh" --yes > /dev/null 2>&1 || fail "a plugin that is already gone is not a failure"
+  assert_no_file "$MP_STATE/ledger.tsv"
+}
+
+test_bootstrap_dry_run_keeps_existing_source() {
+  local MP_STATE="$HOME/.memory-palace"
+  mkdir -p "$SANDBOX/fake/MemoryPalace-main/skills/memory-palace" "$SANDBOX/boot" "$MP_STATE/src"
+  printf '#!/bin/bash\necho "fake installer: $*"\n' > "$SANDBOX/fake/MemoryPalace-main/skills/memory-palace/install.sh"
+  cp "$K/../../install.sh" "$SANDBOX/boot/install.sh"
+  echo mine > "$MP_STATE/src/marker"
+  stub curl "tar -cz -C '$SANDBOX/fake' ."
+  bash "$SANDBOX/boot/install.sh" --dry-run > "$SANDBOX/out" 2>&1 || { cat "$SANDBOX/out"; fail "bootstrap failed"; }
+  assert_contains "$SANDBOX/out" "fake installer: --dry-run"
+  assert_file "$MP_STATE/src/marker"
+  bash "$SANDBOX/boot/install.sh" --yes > "$SANDBOX/out" 2>&1
+  assert_contains "$SANDBOX/out" "fake installer: --yes"
+  assert_no_file "$MP_STATE/src/marker"
+  assert_file "$MP_STATE/src/skills/memory-palace/install.sh"
+}

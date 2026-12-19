@@ -54,9 +54,25 @@ remove_block() {
   mp_info "removed the precedence line from $file"
 }
 
+# A plugin the user already removed counts as undone.
+plugin_gone() { ! claude plugin list --json 2>/dev/null | jq -e --arg id "$1" 'any(.[]; .id == $id)' >/dev/null; }
+undo_plugin() {
+  mp_has claude || { mp_warn "claude not found; cannot uninstall plugin $1"; return 1; }
+  if mp_run claude plugin uninstall "$1" >/dev/null 2>&1 || plugin_gone "$1"; then mp_info "uninstalled plugin $1"; return 0; fi
+  mp_warn "could not uninstall plugin $1"; return 1
+}
+undo_marketplace() {
+  mp_has claude || { mp_warn "claude not found; cannot remove marketplace $1"; return 1; }
+  if mp_run claude plugin marketplace remove "$1" >/dev/null 2>&1 \
+    || ! claude plugin marketplace list --json 2>/dev/null | jq -e --arg n "$1" 'any(.[]; .name == $n)' >/dev/null; then
+    mp_info "removed marketplace $1"; return 0
+  fi
+  mp_warn "could not remove marketplace $1"; return 1
+}
+
 remove_skill() {
   local repo=$1 name=$2 names
-  mp_has npx || { mp_warn "npx not found; remove skill $name by hand"; return 0; }
+  mp_has npx || { mp_warn "npx not found; cannot remove skill $name"; return 1; }
   if [ "$name" = "*" ]; then
     names=$(jq -r --arg r "$repo" '.skills | to_entries[] | select(.value.source == $r) | .key' "$HOME/.agents/.skill-lock.json" 2>/dev/null)
   else
@@ -64,28 +80,42 @@ remove_skill() {
   fi
   [ -n "$names" ] || return 0
   # shellcheck disable=SC2086
-  mp_run npx -y skills remove $names -g -y >/dev/null 2>&1 && mp_info "removed skills: $(echo $names)"
+  if mp_run npx -y skills remove $names -g -y >/dev/null 2>&1; then mp_info "removed skills: $(echo $names)"; return 0; fi
+  mp_warn "could not remove skills: $(echo $names)"; return 1
+}
+
+restore() {
+  [ -e "$2" ] || { mp_warn "backup of $1 is missing ($2)"; return 1; }
+  mp_run cp -p "$2" "$1" && mp_info "restored $1"
 }
 
 vault=""
+kept=$(mktemp)
 while IFS="$(printf '\t')" read -r action target extra; do
   case "$action" in
-    replaced) [ -e "$extra" ] && mp_run cp -p "$extra" "$target" && mp_info "restored $target" ;;
+    replaced) restore "$target" "$extra" ;;
     created) move_aside "$target" ;;
     setkey) remove_key "$target" "$extra" ;;
     block) remove_block "$target" ;;
-    plugin) mp_has claude && mp_run claude plugin uninstall "$target" >/dev/null 2>&1 && mp_info "uninstalled plugin $target" ;;
-    marketplace) mp_has claude && mp_run claude plugin marketplace remove "$target" >/dev/null 2>&1 && mp_info "removed marketplace $target" ;;
+    plugin) undo_plugin "$target" ;;
+    marketplace) undo_marketplace "$target" ;;
     skill) remove_skill "$target" "$extra" ;;
     vault) vault=$target ;;
-  esac
+  esac || printf '%s\t%s\t%s\n' "$action" "$target" "$extra" >> "$kept"
 done <<LEDGER_REVERSED
 $(awk '{ line[NR] = $0 } END { for (i = NR; i > 0; i--) print line[i] }' "$LEDGER")
 LEDGER_REVERSED
 
-if [ "$MP_DRY_RUN" = 0 ]; then mv "$LEDGER" "$MP_STATE/ledger-undone-$MP_RUN_ID.tsv"; fi
+failed=$(grep -c . "$kept")
+if [ "$MP_DRY_RUN" = 0 ]; then
+  mv "$LEDGER" "$MP_STATE/ledger-undone-$MP_RUN_ID.tsv"
+  # Whatever could not be undone stays in the ledger, in install order, so the next run retries it.
+  [ "$failed" -gt 0 ] && awk '{ line[NR] = $0 } END { for (i = NR; i > 0; i--) print line[i] }' "$kept" > "$LEDGER"
+fi
+rm -f "$kept"
 echo
 [ -n "$vault" ] && echo "Your vault is untouched at: $vault"
 echo "Left installed: system packages (Homebrew, apt or dnf), Claude Code and Obsidian."
 [ -d "$REMOVED" ] && echo "Files the installer had created are in: $REMOVED"
+if [ "$failed" -gt 0 ]; then echo "$failed changes could not be undone (see the warnings above). Fix the cause and run uninstall.sh again."; exit 1; fi
 exit 0

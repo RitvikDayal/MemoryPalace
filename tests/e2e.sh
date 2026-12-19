@@ -29,14 +29,14 @@ step "vault"
 for p in templater-obsidian dataview calendar obsidian-git; do
   [ -s "$VAULT/.obsidian/plugins/$p/main.js" ] || die "Obsidian plugin $p missing"
 done
-git -C "$VAULT" log --oneline | grep -q scaffold || die "no initial vault commit"
+grep -q scaffold <<< "$(git -C "$VAULT" log --oneline)" || die "no initial vault commit"
 
 step "shell"
-zsh -i -c 'echo shell-ok' 2>&1 | grep -q shell-ok || die "zsh did not start with the new zshrc"
+grep -q shell-ok <<< "$(zsh -i -c 'echo shell-ok' 2>&1)" || die "zsh did not start with the new zshrc"
 
 step "uninstall"
 bash "$KIT/uninstall.sh" --yes || die "uninstall exited $?"
 grep -q "from MemoryPalace" "$HOME/.zshrc" 2>/dev/null && die ".zshrc still ours after uninstall"
-claude plugin list --json 2>/dev/null | grep -q '"ponytail@ponytail"' && die "plugin still installed"
+grep -q '"ponytail@ponytail"' <<< "$(claude plugin list --json 2>/dev/null)" && die "plugin still installed"
 [ -d "$VAULT" ] || die "uninstall touched the vault"
 echo; echo "E2E PASS"

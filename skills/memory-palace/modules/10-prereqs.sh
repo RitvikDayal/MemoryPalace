@@ -12,6 +12,9 @@ pkg_install() {
   esac
 }
 
+# nvm's prebuilt Node links libatomic, which minimal Linux images (Docker, cloud servers) leave out.
+has_libatomic() { [ -n "$(ls /usr/lib*/libatomic.so.1 /usr/lib/*/libatomic.so.1 /lib*/libatomic.so.1 /lib/*/libatomic.so.1 2>/dev/null)" ]; }
+
 install_node_with_nvm() {
   export NVM_DIR="$HOME/.nvm"
   mp_install_nvm || return 1
@@ -65,6 +68,9 @@ mod_prereqs() {
   else
     for t in git curl jq zsh unzip; do mp_has "$t" || missing="$missing $t"; done
     mp_has fc-cache || missing="$missing fontconfig"
+    if { ! mp_has node || [ "$(node_major)" -lt 18 ] 2>/dev/null; } && ! has_libatomic; then
+      case "$(mp_pkg)" in apt) missing="$missing libatomic1" ;; dnf) missing="$missing libatomic" ;; esac
+    fi
     # shellcheck disable=SC2086
     [ -n "$missing" ] && { pkg_install $missing ca-certificates || return 1; }
     if ! mp_has node || [ "$(node_major)" -lt 18 ] 2>/dev/null; then

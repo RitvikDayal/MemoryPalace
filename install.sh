@@ -16,6 +16,11 @@ url="https://github.com/RitvikDayal/MemoryPalace/archive/${ref}.tar.gz"
 echo "Downloading MemoryPalace ($ref)..."
 tmp=$(mktemp -d)
 curl -fsSL "$url" | tar -xz -C "$tmp"
+# A dry run works from the temporary copy and leaves the installed one alone.
+for arg in "$@"; do
+  if [ "$arg" = --dry-run ]; then exec bash "$(echo "$tmp"/*/)skills/memory-palace/install.sh" "$@"; fi
+done
+# ~/.memory-palace/src is the installer's own download, replaced on every run; doctor.sh and uninstall.sh live there.
 rm -rf "$src"
 mkdir -p "$(dirname "$src")"
 mv "$tmp"/*/ "$src"
