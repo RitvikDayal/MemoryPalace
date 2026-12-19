@@ -14,7 +14,7 @@ The terminal setup we use with Claude Code on macOS: zsh with Oh My Zsh, an oh-m
 ## Install
 
 ```bash
-bash shell-setup/install.sh
+bash install.sh   # run from this folder
 ```
 
 It installs with Homebrew (`oh-my-posh fzf pyenv pyenv-virtualenv nvm jq` and the font), installs Oh My Zsh and the two plugins, and copies `zshrc` to `~/.zshrc`. It is safe to re-run: anything already installed is skipped. An existing `~/.zshrc` is copied to `~/.zshrc.bak-<timestamp>` first. Then:
@@ -25,7 +25,7 @@ It installs with Homebrew (`oh-my-posh fzf pyenv pyenv-virtualenv nvm jq` and th
 
 On an Intel Mac, change `/opt/homebrew` to `/usr/local` in the oh-my-posh line of `~/.zshrc`.
 
-Or by hand: install the tools above, then `cp shell-setup/zshrc ~/.zshrc`.
+Or by hand: install the tools above, then copy `zshrc` from this folder to `~/.zshrc`.
 
 ## What's in the zshrc, and why
 

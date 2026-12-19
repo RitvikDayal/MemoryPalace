@@ -1,11 +1,11 @@
-# Obsidian second brain for Claude Code
+# MemoryPalace
 
-A setup kit for an Obsidian vault that Claude Code works in every day. It reads who you are and what you're working on at the start of each session, logs what happened at the end, and keeps its own context files current.
+A Claude Code skill that sets up a memory palace: an Obsidian vault Claude Code works in every day. It reads who you are and what you're working on at the start of each session, logs what happened at the end, and keeps its own context files current. Optionally it also sets up the power-user layer we use around it (status line, plugins, PR and code review workflows) and a fast zsh terminal.
 
 You get an empty vault with:
 
 - **Structure:** numbered folders for inbox, daily notes, projects, people, research, meetings, references, session logs and archive, plus `_context/`, `_state/`, `_templates/` and `_attachments/`.
-- **Context Claude reads every session:** a thin `CLAUDE.md` router importing small modules: about you, learned preferences, working principles, conventions, folder map, navigation rules, session protocol, current tickets and projects.
+- **Context Claude reads every session:** a thin `CLAUDE.md` router importing small, stable modules: about you, learned preferences, working principles, folder map and navigation rules. Conventions, the session protocol, people and current work are read on demand.
 - **12 vault skills:** `/daily`, `/wrap-up`, `/save-note`, `/brain-dump`, `/standup`, `/meeting-prep`, `/review`, `/vault-doctor`, `/checkpoint`, `/rotate-session-logs`, `/vault-query`, `/vault-semantic-search`.
 - **2 subagents:** `vault-librarian` (finds where context lives) and `vault-distiller` (compresses long notes).
 - **Hooks and guards:** session start runs `/daily`; session stop flags uncommitted vault changes in today's note; deny rules block `rm`, `git rm` and `unlink` so nothing is hard-deleted.
@@ -29,21 +29,46 @@ flowchart LR
 - [Obsidian](https://obsidian.md)
 - git, and Node.js 18 or newer
 
-## Use it
+## Install
 
-**As a skill (recommended).** Copy this folder into your personal skills directory, then ask Claude Code:
+Pick one.
 
-```bash
-git clone https://github.com/RitvikDayal/obsidian-second-brain-setup.git ~/.claude/skills/obsidian-second-brain-setup
+**Claude Code plugin.** In Claude Code, type:
+
+```
+/plugin marketplace add RitvikDayal/MemoryPalace
+/plugin install memory-palace@memory-palace
 ```
 
-> set up my second brain in ~/SecondBrain
+**Skills CLI** (Claude Code and other agents):
 
-**As a one-off prompt.** Clone the repo anywhere, open Claude Code in it, and say:
+```bash
+npx skills add RitvikDayal/MemoryPalace
+```
 
-> Follow SKILL.md to set up a vault at ~/SecondBrain
+**By hand:**
 
-Claude asks for your name, role and timezone, copies `vault-template/` into the new folder, fills in your details, initialises git, and walks you through installing the four Obsidian plugins. Every step has a check, and it stops on the first failure. It never overwrites an existing folder.
+```bash
+git clone https://github.com/RitvikDayal/MemoryPalace.git
+cp -R MemoryPalace/skills/memory-palace ~/.claude/skills/
+```
+
+## Use it
+
+Start Claude Code anywhere and say:
+
+> set up my memory palace in ~/MemoryPalace
+
+or run `/memory-palace` (`/memory-palace:memory-palace` when installed as a plugin). Claude asks for your name, role, timezone and which optional parts you want, then:
+
+| Part | What you get |
+|---|---|
+| **A. Vault** | The folders, context files, skills, subagents, hooks and templates above, with git initialised |
+| **B. Obsidian plugins** | Step-by-step install of Templater, Dataview, Calendar and Git, with their settings already in place and a quick test for each |
+| **C. Power-user layer** (optional) | Our Claude Code plugins and skills, the `pr-cycle`, `pr-review` and `handoff` skills, and the status line |
+| **D. Terminal** (optional, macOS) | zsh with Oh My Zsh, an oh-my-posh prompt and lazy-loaded tools, about 0.1 s startup |
+
+Every step has a check, and Claude stops on the first failure. It never overwrites an existing folder, and it asks before writing anything outside the vault.
 
 ## After setup
 
@@ -53,22 +78,18 @@ Claude asks for your name, role and timezone, copies `vault-template/` into the 
 
 `_context/preferences.md` starts with a few example rules. It grows as `/wrap-up` proposes rules from your corrections, and you approve each one.
 
-## Beyond the vault
-
-[power-user-guide/](power-user-guide/README.md) covers the rest of the setup: the status line (with a screenshot), every plugin and skill we use with install commands, and the coding, code review, brainstorming and debugging workflows, including our `pr-cycle` and `pr-review` skills.
-
-## Terminal
-
-[shell-setup/](shell-setup/README.md) is the zsh setup we run Claude Code in: Oh My Zsh with autosuggestions and syntax highlighting, an oh-my-posh prompt, lazy-loaded pyenv and nvm, and aliases for two Claude Code accounts. One script installs it.
-
-## Layout of this kit
+## Layout
 
 ```
-SKILL.md          the setup instructions Claude follows
-vault-template/   the empty vault; dot-claude, dot-obsidian, dot-gitignore
-                  and dot-trash become .claude, .obsidian, .gitignore and .trash
-power-user-guide/ status line, plugin and skill inventory, workflows, our PR skills
-shell-setup/      zsh: Oh My Zsh, oh-my-posh prompt, fast-startup zshrc, installer
+.claude-plugin/                      plugin and marketplace manifests
+skills/memory-palace/
+  SKILL.md                           the setup instructions Claude follows
+  vault-template/                    the empty vault; dot-claude, dot-obsidian, dot-gitignore
+                                     and dot-trash become .claude, .obsidian, .gitignore and .trash
+  power-user-guide/                  status line, plugin and skill inventory, workflows, our PR skills
+  shell-setup/                       zshrc, oh-my-posh prompt, installer
 ```
+
+The guides read fine on their own: [power-user guide](skills/memory-palace/power-user-guide/README.md), [shell setup](skills/memory-palace/shell-setup/README.md).
 
 Credits: the working principles in `_context/core-principles.md` follow Andrej Karpathy's notes on LLM coding pitfalls, via [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills).
