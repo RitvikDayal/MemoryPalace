@@ -9,3 +9,8 @@
 # and a stale key there breaks sign-in. Set it only for the command that needs it.
 
 # export EXAMPLE_API_KEY="..."
+
+# Two Claude Code accounts side by side, each with its own settings, plugins, skills and login.
+# Run the MemoryPalace installer with CLAUDE_CONFIG_DIR set to install into the second one.
+# alias claude-work='CLAUDE_CONFIG_DIR="$HOME/.claude" claude'
+# alias claude-personal='CLAUDE_CONFIG_DIR="$HOME/.claude-personal" claude'

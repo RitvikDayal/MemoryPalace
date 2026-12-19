@@ -1,4 +1,4 @@
-# ~/.zshrc: Oh My Zsh + oh-my-posh, tuned for fast startup (~0.15 s warm).
+# ~/.zshrc from MemoryPalace: Oh My Zsh + oh-my-posh, tuned for fast startup (~0.15 s warm).
 # Secrets never go in this file. Put them in ~/.zshrc.local (chmod 600), sourced at the end.
 
 # Skip the insecure-directory check and keep the completion cache out of $HOME
@@ -17,9 +17,8 @@ plugins=(
 
 source $ZSH/oh-my-zsh.sh
 
-# Prompt. Fixed path instead of $(brew --prefix oh-my-posh), which costs a subshell on every start.
-# Intel Macs: replace /opt/homebrew with /usr/local. Other themes: https://ohmyposh.dev/docs/themes
-eval "$(oh-my-posh init zsh --config /opt/homebrew/opt/oh-my-posh/themes/tokyonight_storm.omp.json)"
+# Prompt. A fixed theme path, so no $(brew --prefix) subshell on every start. Other themes: https://ohmyposh.dev/docs/themes
+command -v oh-my-posh >/dev/null && eval "$(oh-my-posh init zsh --config "$HOME/.config/oh-my-posh/tokyonight_storm.omp.json")"
 
 export GPG_TTY=$TTY
 
@@ -58,10 +57,6 @@ npx()  { nvm use default >/dev/null 2>&1; unfunction npx 2>/dev/null; command np
 export BUN_INSTALL="$HOME/.bun"
 [ -d "$BUN_INSTALL/bin" ] && export PATH="$BUN_INSTALL/bin:$PATH"
 [ -s "$BUN_INSTALL/_bun" ] && source "$BUN_INSTALL/_bun"
-
-# Two Claude Code accounts side by side, each with its own settings, plugins, skills and login.
-alias claude-work='CLAUDE_CONFIG_DIR="$HOME/.claude" claude'
-alias claude-personal='CLAUDE_CONFIG_DIR="$HOME/.claude-personal" claude'
 
 # Machine-specific settings and secrets (API keys, tokens), never committed or shared.
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local

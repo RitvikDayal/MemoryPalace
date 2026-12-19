@@ -85,6 +85,13 @@ mp_confirm() {
   case "${answer:-$default}" in y|Y|yes|YES|Yes) return 0 ;; *) return 1 ;; esac
 }
 
+# nvm installs into ~/.nvm on both platforms (Homebrew's nvm lives elsewhere and the zshrc expects ~/.nvm).
+mp_install_nvm() {
+  [ -s "$HOME/.nvm/nvm.sh" ] && return 0
+  mp_run bash -c 'curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | PROFILE=/dev/null bash' || return 1
+  mp_ledger created "$HOME/.nvm"
+}
+
 mp_claude_dir() { echo "${CLAUDE_CONFIG_DIR:-$HOME/.claude}"; }
 
 # mp_manifest FILE: entries without comments or blank lines, with "include OTHER" expanded.
