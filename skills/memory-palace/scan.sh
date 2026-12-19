@@ -3,11 +3,13 @@
 # Always checks home-folder paths and common token shapes; with ~/.config/memory-palace/private-terms.txt it also
 # checks your own names and words. --history also scans every commit, author and message, not just current files.
 # A line that must keep a match (a test fixture) ends with: mp-scan: allow
+# scan-allow.txt lists exact phrases the maintainer approved for publishing (their name, links, contact).
 set -uo pipefail
 
 KIT=$(cd "$(dirname "$0")" && pwd)
 REPO=${MP_REPO:-$(git -C "$KIT" rev-parse --show-toplevel)}
 TERMS=${MP_PRIVATE_TERMS:-$HOME/.config/memory-palace/private-terms.txt}
+ALLOW=${MP_SCAN_ALLOW:-$KIT/scan-allow.txt}
 HISTORY=0
 case "${1:-}" in
   --history) HISTORY=1 ;;
@@ -30,17 +32,26 @@ else
 fi
 
 own() { if [ -n "$OWNER" ]; then grep -vF -e "$OWNER/" -e "+$OWNER@users.noreply.github.com" || true; else cat; fi; }
+# Drop approved phrases from a hit, then keep it only if a private term is still left.
+approved() {
+  [ -s "$ALLOW" ] || { cat; return; }
+  awk -v allow="$ALLOW" 'BEGIN { while ((getline l < allow) > 0) if (l !~ /^[[:space:]]*(#|$)/) a[++n] = tolower(l) }
+    { low = tolower($0); out = $0
+      for (i = 1; i <= n; i++) while ((p = index(low, a[i])) > 0) {
+        out = substr(out, 1, p - 1) substr(out, p + length(a[i])); low = substr(low, 1, p - 1) substr(low, p + length(a[i])) }
+      print out }' | grep -i -F -f "$terms" || true
+}
 filter() { grep -v 'mp-scan: allow' | grep -vE "$GENERIC" | own || true; }
 hits=$(mktemp)
 {
   git -C "$REPO" grep -I -n -E "$PATTERNS" | filter
-  [ -s "$terms" ] && git -C "$REPO" grep -I -n -i -F -f "$terms" | grep -v 'mp-scan: allow' | own
+  [ -s "$terms" ] && git -C "$REPO" grep -I -n -i -F -f "$terms" | grep -v 'mp-scan: allow' | own | approved
 } >> "$hits" 2>/dev/null
 
 if [ "$HISTORY" = 1 ]; then
   {
     git -C "$REPO" log --all -p --format='commit %H%n%an <%ae> | %cn <%ce>%n%B' | grep -nE "$PATTERNS" | filter | sed 's/^/history:/'
-    [ -s "$terms" ] && git -C "$REPO" log --all -p --format='commit %H%n%an <%ae> | %cn <%ce>%n%B' | grep -n -i -F -f "$terms" | grep -v 'mp-scan: allow' | own | sed 's/^/history:/'
+    [ -s "$terms" ] && git -C "$REPO" log --all -p --format='commit %H%n%an <%ae> | %cn <%ce>%n%B' | grep -n -i -F -f "$terms" | grep -v 'mp-scan: allow' | own | approved | sed 's/^/history:/'
   } >> "$hits" 2>/dev/null
 fi
 
