@@ -5,14 +5,13 @@ include core.txt
 include extras.txt
 
 # >>> captured
+plugin browser-use@claude-plugins-official
+plugin chrome-devtools-mcp@claude-plugins-official 1.11.0
 plugin coderabbit@claude-plugins-official 1.3.0
 plugin frontend-design@claude-plugins-official 1.1.1
-plugin playwright@claude-plugins-official
-plugin chrome-devtools-mcp@claude-plugins-official 1.11.0
-plugin browser-use@claude-plugins-official
 plugin github@claude-plugins-official
+plugin playwright@claude-plugins-official
 plugin postman@claude-plugins-official 2.5.0
 skill pbakaus/impeccable *
 skill vercel-labs/skills find-skills
-skill vercel-labs/agent-skills react-best-practices
 # <<< captured
