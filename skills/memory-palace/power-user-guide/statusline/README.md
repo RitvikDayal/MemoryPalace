@@ -27,12 +27,12 @@ Know before you install:
 
 - **The usage endpoint is undocumented.** It is what the Claude apps use, not a public API, so it can change or disappear without notice. If it does, lines 2 and 3 simply stop appearing; line 1 keeps working.
 - **The script reads your login token** to make that one call to Anthropic's own API. It sends it nowhere else. Read the script before installing it, as with any script that touches credentials.
-- **Extra-usage reset dates use macOS `date -v`.** On Linux the extra column's reset date is blank; everything else works on both.
+- **Works on macOS and Linux.** Dates use BSD `date` and fall back to GNU `date`. Every `~/.claude` path follows `CLAUDE_CONFIG_DIR` when it's set.
 - **The thinking flag** reads the older `alwaysThinkingEnabled` setting. If you control thinking through effort levels instead, it shows `Off`.
 
 ## Install
 
-Needs `bash`, `jq` and `curl` (`brew install jq` on macOS).
+The MemoryPalace installer sets this up with `--with statusline`. By hand: it needs `bash`, `jq` and `curl` (`brew install jq` on macOS).
 
 ```bash
 cp statusline-command.sh ~/.claude/statusline-command.sh

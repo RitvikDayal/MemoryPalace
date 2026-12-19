@@ -1,0 +1,6 @@
+# Modules and test files are sourced, not run, so they have no shebang.
+shell=bash
+# Sourced paths are computed at run time.
+disable=SC1090,SC1091
+# Variables set in one file are read by the modules it sources.
+disable=SC2034

@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: shellcheck
+        run: git ls-files '*.sh' | xargs shellcheck --severity=warning
+      - name: personal-data scan (paths and tokens)
+        run: bash skills/memory-palace/scan.sh
+
+  unit:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      # The zshrc syntax test needs zsh, which Ubuntu runners lack.
+      - if: runner.os == 'Linux'
+        run: sudo apt-get install -y -qq zsh
+      # macOS runs the tests under /bin/bash 3.2, the oldest bash the installer supports.
+      - run: /bin/bash tests/run.sh
+
+  e2e-ubuntu:
+    needs: unit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash tests/e2e.sh
+
+  e2e-fedora:
+    needs: unit
+    runs-on: ubuntu-latest
+    container: fedora:40
+    steps:
+      - run: dnf install -y -q git tar
+      - uses: actions/checkout@v4
+      - run: bash tests/e2e.sh
+
+  e2e-macos:
+    needs: unit
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash tests/e2e.sh

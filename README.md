@@ -1,17 +1,31 @@
 # MemoryPalace
 
-A Claude Code skill that sets up a memory palace: an Obsidian vault Claude Code works in every day. It reads who you are and what you're working on at the start of each session, logs what happened at the end, and keeps its own context files current. Optionally it also sets up the power-user layer we use around it (status line, plugins, PR and code review workflows) and a fast zsh terminal.
+One installer that turns a fresh macOS or Linux machine into a Claude Code power-user setup: an Obsidian vault Claude Code works in every day, the plugins and skills we use for coding and code review, a status line, and a fast zsh terminal. It is also a Claude Code skill, so you can ask Claude to run it for you.
 
-You get an empty vault with:
+```bash
+curl -fsSL https://raw.githubusercontent.com/RitvikDayal/MemoryPalace/main/install.sh | bash
+```
 
-- **Structure:** numbered folders for inbox, daily notes, projects, people, research, meetings, references, session logs and archive, plus `_context/`, `_state/`, `_templates/` and `_attachments/`.
-- **Context Claude reads every session:** a thin `CLAUDE.md` router importing small, stable modules: about you, learned preferences, working principles, folder map and navigation rules. Conventions, the session protocol, people and current work are read on demand.
-- **12 vault skills:** `/daily`, `/wrap-up`, `/save-note`, `/brain-dump`, `/standup`, `/meeting-prep`, `/review`, `/vault-doctor`, `/checkpoint`, `/rotate-session-logs`, `/vault-query`, `/vault-semantic-search`.
-- **2 subagents:** `vault-librarian` (finds where context lives) and `vault-distiller` (compresses long notes).
-- **Hooks and guards:** session start runs `/daily`; session stop flags uncommitted vault changes in today's note; deny rules block `rm`, `git rm` and `unlink` so nothing is hard-deleted.
-- **A small always-loaded core:** only stable context is imported each session; state, people and repos are read on demand, following Anthropic's context-engineering guidance.
-- **Obsidian config:** Templater with folder templates, Dataview, Calendar and Git settings, core plugins and daily notes pre-set.
-- **Search tools:** a zero-dependency Node index for backlinks, orphans, dead links, tags and ranked full-text search; optional semantic search through a local Ollama model.
+It asks before changing your terminal or status line, backs up every file it replaces, can be re-run safely, and ships an uninstaller.
+
+## What you get
+
+| Part | What it sets up |
+|---|---|
+| **Prerequisites** | git, curl, jq, Node.js 18+, the Obsidian app and Claude Code. Homebrew on macOS; apt or dnf on Linux. |
+| **Claude Code plugins and skills** | A **core** or **full** profile (below), plus our `pr-cycle`, `pr-review` and `handoff` workflow skills. |
+| **The vault** | An Obsidian "second brain" wired for Claude Code: context files Claude reads every session, 12 vault skills (`/daily`, `/wrap-up`, `/review`, `/save-note`, `/brain-dump`, `/standup`, `/meeting-prep`, `/vault-doctor`, `/checkpoint` and more), 2 subagents, hooks, templates, and the Templater, Dataview, Calendar and Git plugins already installed and configured. |
+| **Status line** (asks) | Three lines under Claude Code's prompt: context use, 5-hour and weekly usage limits, reset times. |
+| **Terminal** (asks) | zsh with Oh My Zsh, autosuggestions and syntax highlighting, the oh-my-posh `tokyonight_storm` prompt, fzf, lazy-loaded pyenv and nvm, FiraCode Nerd Font. Starts in about 0.1 s. |
+
+**Profiles**
+
+| | Plugins | Skills |
+|---|---|---|
+| **core** (default) | Superpowers, Ponytail, Codex | de-slop, humanizer, pr-cycle, pr-review, handoff |
+| **full** | core, plus Understand Anything, CodeRabbit, Frontend Design, Playwright, Chrome DevTools, Browser Use, GitHub, Postman | core, plus the Impeccable design skills, find-skills, Vercel React best practices |
+
+The exact lists live in [`skills/memory-palace/manifest/`](skills/memory-palace/manifest/), and the [power-user guide](skills/memory-palace/power-user-guide/plugins-and-skills.md) explains what each one is for.
 
 ```mermaid
 flowchart LR
@@ -23,73 +37,91 @@ flowchart LR
   F --> A
 ```
 
-## Requirements
-
-- [Claude Code](https://claude.com/claude-code)
-- [Obsidian](https://obsidian.md)
-- git, and Node.js 18 or newer
-
 ## Install
 
-Pick one.
+**One line** (asks a few questions):
 
-**Claude Code plugin.** In Claude Code, type:
+```bash
+curl -fsSL https://raw.githubusercontent.com/RitvikDayal/MemoryPalace/main/install.sh | bash
+```
+
+**With options**, no questions:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/RitvikDayal/MemoryPalace/main/install.sh | bash -s -- \
+  --profile full --vault ~/MemoryPalace --name "Your Name" --with shell,statusline --yes
+```
+
+| Option | Meaning |
+|---|---|
+| `--profile core\|full` | Which plugins and skills (default `core`) |
+| `--vault PATH` | Where the vault goes (default `~/MemoryPalace`; must be new or empty) |
+| `--name`, `--role`, `--timezone` | What the vault knows about you (timezone is detected if left out) |
+| `--with shell,statusline` | Include the optional parts without asking |
+| `--only a,b` / `--skip a,b` | Run only, or skip, some parts: `prereqs`, `shell`, `claude`, `plugins`, `skills`, `statusline`, `vault` |
+| `--dry-run` | Print what would change, change nothing |
+| `--yes` | Take the defaults without prompting; optional parts stay off unless named in `--with` |
+
+**As a Claude Code skill**, so Claude asks the questions and runs it:
 
 ```
 /plugin marketplace add RitvikDayal/MemoryPalace
 /plugin install memory-palace@memory-palace
 ```
 
-**Skills CLI** (Claude Code and other agents):
+or `npx skills add RitvikDayal/MemoryPalace`. Then say "set up my memory palace".
+
+**From a clone:** `git clone https://github.com/RitvikDayal/MemoryPalace.git && bash MemoryPalace/install.sh`.
+
+## After installing
 
 ```bash
-npx skills add RitvikDayal/MemoryPalace
+bash ~/.memory-palace/src/skills/memory-palace/doctor.sh
 ```
 
-**By hand:**
+(Run `doctor.sh` from your clone if you installed from one.) It checks every part and lists the steps only you can do:
+
+1. Sign in to Claude Code: run `claude`.
+2. Open the vault in Obsidian and choose **Trust author and enable plugins**.
+3. If you took the terminal: set your terminal font to **FiraCode Nerd Font Mono** and open a new tab.
+4. Start Claude Code in the vault folder. The first session runs `/daily`; end sessions with `/wrap-up`, and run `/review` weekly.
+
+Then fill in `_context/about-me.md` and `_context/people.md`. `_context/preferences.md` grows as `/wrap-up` proposes rules from your corrections, and you approve each one. [workflows.md](skills/memory-palace/power-user-guide/workflows.md) shows how we build features, review pull requests and debug with these tools.
+
+## Uninstall
 
 ```bash
-git clone https://github.com/RitvikDayal/MemoryPalace.git
-cp -R MemoryPalace/skills/memory-palace ~/.claude/skills/
+bash ~/.memory-palace/src/skills/memory-palace/uninstall.sh --dry-run   # see what it would undo
+bash ~/.memory-palace/src/skills/memory-palace/uninstall.sh --yes
 ```
 
-## Use it
+It undoes what the installer recorded, newest first: restores the files it backed up, removes the plugins, skills, status line setting and the `CLAUDE.md` line it added, and moves files it created into `~/.memory-palace/removed-<time>/` instead of deleting them. Your vault and system packages (Homebrew, apt or dnf packages, Claude Code, Obsidian) stay.
 
-Start Claude Code anywhere and say:
+## Good to know
 
-> set up my memory palace in ~/MemoryPalace
-
-or run `/memory-palace` (`/memory-palace:memory-palace` when installed as a plugin). Claude asks for your name, role, timezone and which optional parts you want, then:
-
-| Part | What you get |
-|---|---|
-| **A. Vault** | The folders, context files, skills, subagents, hooks and templates above, with git initialised |
-| **B. Obsidian plugins** | Step-by-step install of Templater, Dataview, Calendar and Git, with their settings already in place and a quick test for each |
-| **C. Power-user layer** (optional) | Our Claude Code plugins and skills, the `pr-cycle`, `pr-review` and `handoff` skills, and the status line |
-| **D. Terminal** (optional, macOS) | zsh with Oh My Zsh, an oh-my-posh prompt and lazy-loaded tools, about 0.1 s startup |
-
-Every step has a check, and Claude stops on the first failure. It never overwrites an existing folder, and it asks before writing anything outside the vault.
-
-## After setup
-
-1. Fill in `_context/about-me.md` and `_context/people.md`.
-2. Start each session with Claude Code in the vault folder; end it with `/wrap-up`.
-3. Run `/review` once a week.
-
-`_context/preferences.md` starts with a few example rules. It grows as `/wrap-up` proposes rules from your corrections, and you approve each one.
+- **Status line and your login.** The status line reads your Claude Code login token to call a usage endpoint Anthropic hasn't documented. It may stop working without notice. Leave it out if that's a concern.
+- **Your settings win.** If you already have a status line, it is kept. The installer adds `statusLine` only when none is set, and adds one marked line to `~/.claude/CLAUDE.md`.
+- **Two Claude accounts?** Everything installs into `$CLAUDE_CONFIG_DIR` when it is set, and `~/.claude` otherwise.
+- **Linux without a screen** gets everything except the Obsidian app; open the vault from a machine with one.
+- **Latest versions.** Plugins and skills install at their latest release. The manifest notes the versions the maintainer runs, and `doctor.sh` shows where yours differ. Obsidian plugins are pinned to the releases their settings were tested with.
 
 ## Layout
 
 ```
-.claude-plugin/                      plugin and marketplace manifests
+install.sh                         the one-line entry point
 skills/memory-palace/
-  SKILL.md                           the setup instructions Claude follows
-  vault-template/                    the empty vault; dot-claude, dot-obsidian, dot-gitignore
-                                     and dot-trash become .claude, .obsidian, .gitignore and .trash
-  power-user-guide/                  status line, plugin and skill inventory, workflows, our PR skills
-  shell-setup/                       zshrc, oh-my-posh prompt, installer
+  SKILL.md                         what Claude follows when you ask it to set things up
+  install.sh, doctor.sh, uninstall.sh
+  modules/                         one script per part
+  manifest/                        the core and full profiles, Obsidian plugin pins
+  vault-template/                  the empty vault
+  power-user-guide/                status line, plugin and skill guide, workflows, our PR skills
+  shell-setup/                     zshrc, prompt theme
+tests/                             unit tests and the end-to-end run CI does on Ubuntu, Fedora and macOS
 ```
 
-The guides read fine on their own: [power-user guide](skills/memory-palace/power-user-guide/README.md), [shell setup](skills/memory-palace/shell-setup/README.md).
+## Contributing
 
-Credits: the working principles in `_context/core-principles.md` follow Andrej Karpathy's notes on LLM coding pitfalls, via [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills).
+See [CONTRIBUTING.md](CONTRIBUTING.md). MIT licensed; see [LICENSE](LICENSE). The bundled oh-my-posh theme keeps its own MIT licence.
+
+Credits: the working principles in the vault's `_context/core-principles.md` follow Andrej Karpathy's notes on LLM coding pitfalls, via [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills).
