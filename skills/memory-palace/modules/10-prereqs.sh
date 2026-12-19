@@ -14,7 +14,7 @@ pkg_install() {
 
 install_node_with_nvm() {
   export NVM_DIR="$HOME/.nvm"
-  mp_run bash -c 'curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | PROFILE=/dev/null bash' || return 1
+  mp_install_nvm || return 1
   [ "$MP_DRY_RUN" = 1 ] && return 0
   [ -s "$NVM_DIR/nvm.sh" ] || return 0
   . "$NVM_DIR/nvm.sh"

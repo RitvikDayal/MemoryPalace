@@ -1,6 +1,6 @@
 # Shell setup (zsh)
 
-The terminal setup we use with Claude Code on macOS: zsh with Oh My Zsh, an oh-my-posh prompt, and lazy-loaded language tools, so a new shell opens in about 0.15 seconds.
+The terminal setup we use with Claude Code on macOS and Linux: zsh with Oh My Zsh, an oh-my-posh prompt, and lazy-loaded language tools, so a new shell opens in about 0.15 seconds.
 
 | Piece | What | Why |
 |---|---|---|
@@ -13,29 +13,30 @@ The terminal setup we use with Claude Code on macOS: zsh with Oh My Zsh, an oh-m
 
 ## Install
 
+It's the `shell` part of the MemoryPalace installer, so either of these works:
+
 ```bash
-bash install.sh   # run from this folder
+bash ../install.sh --with shell     # full install, terminal included
+bash install.sh                     # terminal only, from this folder
 ```
 
-It installs with Homebrew (`oh-my-posh fzf pyenv pyenv-virtualenv nvm jq` and the font), installs Oh My Zsh and the two plugins, and copies `zshrc` to `~/.zshrc`. It is safe to re-run: anything already installed is skipped. An existing `~/.zshrc` is copied to `~/.zshrc.bak-<timestamp>` first. Then:
+- **macOS:** Homebrew installs `oh-my-posh fzf pyenv pyenv-virtualenv` and the font.
+- **Linux:** `fzf` comes from apt or dnf; oh-my-posh goes into `~/.local/bin`, pyenv into `~/.pyenv` and the font into `~/.local/share/fonts`, so nothing else needs root.
+- **Both:** nvm goes into `~/.nvm`, Oh My Zsh and its two plugins are installed, and the prompt theme goes to `~/.config/oh-my-posh/`. `zshrc` is copied to `~/.zshrc`.
+
+An existing `~/.zshrc` is backed up under `~/.memory-palace/backups/` first, and `uninstall.sh` puts it back. It is safe to re-run: anything already installed is skipped. Changing your login shell to zsh is offered, never done without asking. Then:
 
 1. Set the terminal font to **FiraCode Nerd Font Mono** (iTerm2: Settings, Profiles, Text).
 2. Open a new tab.
 3. Move your own aliases and any secrets from the backup into `~/.zshrc.local`.
 
-On an Intel Mac, change `/opt/homebrew` to `/usr/local` in the oh-my-posh line of `~/.zshrc`.
-
-Or by hand: install the tools above, then copy `zshrc` from this folder to `~/.zshrc`.
-
 ## What's in the zshrc, and why
 
 - **Faster startup:**
   - `ZSH_DISABLE_COMPFIX` skips a permissions scan, and the completion cache lives in `~/.cache/zsh`.
-  - The oh-my-posh theme path is fixed, because `$(brew --prefix ...)` costs a subshell on every new tab.
+  - The oh-my-posh theme path is fixed (`~/.config/oh-my-posh/`), because `$(brew --prefix ...)` costs a subshell on every new tab. The theme ships in [`oh-my-posh/`](oh-my-posh/) under its MIT licence.
   - pyenv and nvm are stub functions that load the real tool the first time you call `pyenv`, `nvm`, `node`, `npm` or `npx`. Measure your own startup with `time zsh -i -c exit`.
-- **Two Claude Code accounts:**
-  - `claude-work` and `claude-personal` point Claude Code at separate config folders (`~/.claude` and `~/.claude-personal`). Each keeps its own login, settings, plugins and skills.
-  - Run `claude-personal` once and sign in with the second account.
+- **Two Claude Code accounts (optional):** commented aliases in `zshrc.local.example` point Claude Code at separate config folders (`~/.claude` and `~/.claude-personal`), each with its own login, settings, plugins and skills. The installer targets whichever folder `CLAUDE_CONFIG_DIR` names.
 - **Secrets stay out of the zshrc.** The last line sources `~/.zshrc.local`, which the installer creates with mode 600 from [`zshrc.local.example`](zshrc.local.example). Put API keys there, or better, in the macOS Keychain; the example shows how. Don't export `ANTHROPIC_API_KEY` globally: Claude Code prefers it over your claude.ai login, and a stale key breaks sign-in.
 - **Small helpers:** `encode_base64` and `decode_base64`.
 
@@ -44,5 +45,6 @@ Or by hand: install the tools above, then copy `zshrc` from this folder to `~/.z
 ```
 zshrc                 copy to ~/.zshrc
 zshrc.local.example   template for ~/.zshrc.local (secrets, machine-specific settings)
-install.sh            installs everything above; re-runnable, backs up your old ~/.zshrc
+install.sh            runs the installer's shell part only
+oh-my-posh/           the tokyonight_storm prompt theme and its MIT licence
 ```
