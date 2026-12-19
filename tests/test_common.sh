@@ -73,3 +73,21 @@ test_failures_are_collected() {
   assert_eq "$(mp_failures)" "plugin x
 skill y"
 }
+
+test_install_file_twice_without_cmp() {
+  load_common
+  stub cmp 'exit 127'   # minimal images (Fedora containers) have no diffutils
+  echo hello > "$SANDBOX/src"
+  mp_install_file "$SANDBOX/src" "$HOME/dir/file"
+  mp_install_file "$SANDBOX/src" "$HOME/dir/file"
+  assert_eq "$(count_lines "$MP_STATE/ledger.tsv")" 1 "ledger lines"
+}
+
+test_settings_key_already_ours_is_quiet() {
+  load_common
+  mp_settings_set_if_absent statusLine '{"type":"command","command":"x"}' > /dev/null 2>&1
+  out=$(mp_settings_set_if_absent statusLine '{"type":"command","command":"x"}' 2>&1); rc=$?
+  assert_eq "$rc" 0 "same value is not a conflict"
+  echo "$out" | grep -q "warning" && fail "warned about our own value: $out"
+  return 0
+}

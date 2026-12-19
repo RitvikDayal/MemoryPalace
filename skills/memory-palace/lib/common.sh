@@ -48,6 +48,9 @@ mp_ledger() {
   printf '%s\t%s\t%s\n' "$1" "$2" "${3:-}" >> "$MP_STATE/ledger.tsv"
 }
 
+# mp_ledger_has ACTION TARGET: true when an earlier run recorded this change.
+mp_ledger_has() { [ -f "$MP_STATE/ledger.tsv" ] && grep -qF "$(printf '%s\t%s\t' "$1" "$2")" "$MP_STATE/ledger.tsv"; }
+
 # mp_backup PATH: copies an existing file aside once per run and echoes where it went.
 mp_backup() {
   local path=$1 dest
@@ -61,10 +64,13 @@ mp_backup() {
   echo "$dest"
 }
 
+# cksum is in coreutils everywhere; cmp needs diffutils, which minimal Linux images leave out.
+mp_same_file() { [ "$(cksum < "$1")" = "$(cksum < "$2")" ]; }
+
 # mp_install_file SRC DEST [MODE]: copies SRC over DEST unless identical, backing up what it replaces.
 mp_install_file() {
   local src=$1 dest=$2 mode=${3:-} existed=0
-  if [ -e "$dest" ] && cmp -s "$src" "$dest"; then return 0; fi
+  if [ -e "$dest" ] && mp_same_file "$src" "$dest"; then return 0; fi
   [ -e "$dest" ] && existed=1
   [ "$existed" = 1 ] && mp_backup "$dest" >/dev/null
   mp_run mkdir -p "$(dirname "$dest")"
@@ -98,6 +104,10 @@ mp_install_nvm() {
 mp_settings_set_if_absent() {
   local key=$1 value=$2 file tmp
   file="$(mp_claude_dir)/settings.json"
+  if [ -f "$file" ] && jq -e --arg k "$key" --argjson v "$value" '.[$k] == $v' "$file" >/dev/null 2>&1; then
+    mp_info "$key already set in $file"
+    return 0
+  fi
   if [ -f "$file" ] && jq -e --arg k "$key" 'has($k)' "$file" >/dev/null 2>&1; then
     mp_warn "$key is already set in $file; left as it is"
     return 3

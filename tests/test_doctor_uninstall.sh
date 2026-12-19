@@ -98,3 +98,11 @@ test_bootstrap_dry_run_keeps_existing_source() {
   assert_no_file "$MP_STATE/src/marker"
   assert_file "$MP_STATE/src/skills/memory-palace/install.sh"
 }
+
+test_uninstall_keeps_plugin_when_list_fails() {
+  du_install
+  stub claude 'case "$*" in "plugin list --json") exit 1 ;; *uninstall*) exit 1 ;; esac'
+  printf 'plugin\tfoo@bar\t\n' >> "$MP_STATE/ledger.tsv"
+  bash "$K/uninstall.sh" --yes > /dev/null 2>&1 && fail "should report the failure"
+  assert_contains "$MP_STATE/ledger.tsv" "foo@bar"
+}

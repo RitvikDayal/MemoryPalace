@@ -54,8 +54,10 @@ remove_block() {
   mp_info "removed the precedence line from $file"
 }
 
-# A plugin the user already removed counts as undone.
-plugin_gone() { ! claude plugin list --json 2>/dev/null | jq -e --arg id "$1" 'any(.[]; .id == $id)' >/dev/null; }
+# Absent from a list that came back as valid JSON counts as undone; a failed list proves nothing.
+absent_from() { local out; out=$(claude plugin "$@" --json 2>/dev/null) || return 1; jq -e --arg v "$ABSENT_VALUE" --arg k "$ABSENT_KEY" 'type == "array" and (any(.[]; .[$k] == $v) | not)' >/dev/null <<< "$out"; }
+plugin_gone() { ABSENT_KEY=id ABSENT_VALUE=$1 absent_from list; }
+marketplace_gone() { ABSENT_KEY=name ABSENT_VALUE=$1 absent_from marketplace list; }
 undo_plugin() {
   mp_has claude || { mp_warn "claude not found; cannot uninstall plugin $1"; return 1; }
   if mp_run claude plugin uninstall "$1" >/dev/null 2>&1 || plugin_gone "$1"; then mp_info "uninstalled plugin $1"; return 0; fi
@@ -63,8 +65,7 @@ undo_plugin() {
 }
 undo_marketplace() {
   mp_has claude || { mp_warn "claude not found; cannot remove marketplace $1"; return 1; }
-  if mp_run claude plugin marketplace remove "$1" >/dev/null 2>&1 \
-    || ! claude plugin marketplace list --json 2>/dev/null | jq -e --arg n "$1" 'any(.[]; .name == $n)' >/dev/null; then
+  if mp_run claude plugin marketplace remove "$1" >/dev/null 2>&1 || marketplace_gone "$1"; then
     mp_info "removed marketplace $1"; return 0
   fi
   mp_warn "could not remove marketplace $1"; return 1

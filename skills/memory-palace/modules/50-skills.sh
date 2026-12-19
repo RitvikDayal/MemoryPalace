@@ -1,14 +1,15 @@
 # Skills from the chosen profile: third-party ones through the skills CLI, ours copied from power-user-guide/skills.
 
+# Installed means present in this Claude config's skills folder. The shared skills-CLI lock only says which skills
+# a "*" line covers; it is shared by every agent and config, so it can't prove the skill is here.
 skill_installed() {
-  local repo=$1 name=$2 lock="$HOME/.agents/.skill-lock.json"
-  if [ "$name" != "*" ] && [ -d "$(mp_claude_dir)/skills/$name" ]; then return 0; fi
+  local repo=$1 name=$2 lock="$HOME/.agents/.skill-lock.json" dir n names
+  dir="$(mp_claude_dir)/skills"
+  if [ "$name" != "*" ]; then [ -d "$dir/$name" ]; return; fi
   [ -f "$lock" ] || return 1
-  if [ "$name" = "*" ]; then
-    jq -e --arg r "$repo" '[.skills[] | select(.source == $r)] | length > 0' "$lock" >/dev/null 2>&1
-  else
-    jq -e --arg r "$repo" --arg n "$name" '.skills[$n].source == $r' "$lock" >/dev/null 2>&1
-  fi
+  names=$(jq -r --arg r "$repo" '.skills | to_entries[] | select(.value.source == $r) | .key' "$lock" 2>/dev/null)
+  [ -n "$names" ] || return 1
+  for n in $names; do [ -d "$dir/$n" ] || return 1; done
 }
 
 mod_skills() {
@@ -26,7 +27,10 @@ mod_skills() {
         fi ;;
       ownskill)
         dest="$(mp_claude_dir)/skills/$a"
-        if [ -e "$dest" ]; then mp_warn "$dest already exists; kept yours"; continue; fi
+        if [ -e "$dest" ]; then
+          if mp_ledger_has created "$dest"; then mp_info "skill $a already installed"; else mp_warn "$dest already exists; kept yours"; fi
+          continue
+        fi
         mp_run mkdir -p "$(dirname "$dest")"
         mp_run cp -R "$MP_KIT/power-user-guide/skills/$a" "$dest" && mp_ledger created "$dest" && mp_info "installed skill $a"
         ;;
