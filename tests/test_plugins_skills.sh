@@ -53,3 +53,13 @@ test_star_skill_checks_lock_by_source() {
   assert_not_contains "$MP_STUB_LOG" "skills add pbakaus/impeccable"
   assert_contains "$MP_STUB_LOG" "skills add vercel-labs/skills --skill find-skills"
 }
+
+test_installer_commands_cannot_eat_the_manifest() {
+  ps_env
+  stub npx 'cat > /dev/null'
+  stub claude 'case "$*" in *"list --json"*) echo "[]" ;; *) cat > /dev/null ;; esac'
+  mod_plugins > /dev/null 2>&1; mod_skills > /dev/null 2>&1
+  assert_contains "$MP_STUB_LOG" "plugin install codex@openai-codex"
+  assert_contains "$MP_STUB_LOG" "skills add blader/humanizer"
+  assert_file "$HOME/.claude/skills/handoff/SKILL.md"
+}
