@@ -122,7 +122,11 @@ mp_settings_set_if_absent() {
   fi
   tmp=$(mktemp)
   # cat, not mv, so a symlinked settings.json (dotfiles repos) stays a symlink.
-  jq --arg k "$key" --argjson v "$value" '.[$k] = $v' "$file" > "$tmp" && cat "$tmp" > "$file"
+  if ! jq --arg k "$key" --argjson v "$value" '.[$k] = $v' "$file" > "$tmp" || ! cat "$tmp" > "$file"; then
+    rm -f "$tmp"
+    mp_warn "could not update $file (is it valid JSON?); $key not set"
+    return 1
+  fi
   rm -f "$tmp"
   mp_ledger setkey "$file" "$key|$(printf '%s' "$value" | jq -c .)"
   mp_info "set $key in $file"
