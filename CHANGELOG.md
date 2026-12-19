@@ -18,7 +18,7 @@ All notable changes to MemoryPalace. The format follows [Keep a Changelog](https
 
 - MemoryPalace is now a Claude Code plugin and skill that runs the installer, instead of instructions Claude followed step by step.
 
-## [1.0.0] - 2026-12-18
+## [1.0.0] - 2026-12-19
 
 ### Added
 
