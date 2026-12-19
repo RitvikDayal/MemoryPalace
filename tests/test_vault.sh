@@ -58,3 +58,10 @@ test_vault_commit_failure_is_a_warning() {
   echo "$out" | grep -qi "commit" || fail "no warning about the commit"
   assert_file "$MP_VAULT/CLAUDE.md"
 }
+
+test_vault_rerun_repairs_missing_manifest() {
+  vault_env; mod_vault > /dev/null 2>&1
+  mv "$MP_VAULT/.obsidian/plugins/calendar/manifest.json" "$SANDBOX/manifest.off"
+  mod_vault > /dev/null 2>&1
+  assert_file "$MP_VAULT/.obsidian/plugins/calendar/manifest.json"
+}

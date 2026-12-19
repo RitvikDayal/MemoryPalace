@@ -14,11 +14,12 @@ only_stubs_path() {
 
 test_linux_apt_installs_missing_in_one_call() {
   prereq_env; only_stubs_path; MP_OS=linux MP_PKG=apt
+  has_libatomic() { return 1; }
   mv "$SANDBOX/bin/claude" "$SANDBOX/claude.off"
   mod_prereqs > /dev/null 2>&1
   assert_eq "$(grep -c 'apt-get install' "$MP_STUB_LOG")" 1 "apt-get install calls"
   line=$(grep 'apt-get install' "$MP_STUB_LOG")
-  for p in git jq zsh unzip; do echo "$line" | grep -qw "$p" || fail "$p not installed: $line"; done
+  for p in git jq zsh unzip libatomic1; do echo "$line" | grep -qw "$p" || fail "$p not installed: $line"; done
   assert_contains "$MP_STUB_LOG" "curl -fsSL https://claude.ai/install.sh"
 }
 

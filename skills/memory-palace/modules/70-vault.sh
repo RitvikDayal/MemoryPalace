@@ -20,15 +20,18 @@ vault_plugins() {
   local id repo version dir file tmp ok=0
   while read -r id repo version; do
     dir="$MP_VAULT/.obsidian/plugins/$id"
-    [ -f "$dir/main.js" ] && continue
+    # Obsidian needs both files; a half-finished download is fetched again.
+    [ -f "$dir/main.js" ] && [ -f "$dir/manifest.json" ] && continue
     mp_run mkdir -p "$dir"
     for file in main.js manifest.json styles.css; do
       if [ "$MP_DRY_RUN" = 1 ]; then mp_run curl -fsSL -o "$dir/$file" "https://github.com/$repo/releases/download/$version/$file"; continue; fi
       tmp=$(mktemp)
-      if curl -fsSL -o "$tmp" "https://github.com/$repo/releases/download/$version/$file"; then
-        mv "$tmp" "$dir/$file"
+      # Not every plugin ships styles.css, so its 404 is expected and kept quiet.
+      if curl -fsSL -o "$tmp" "https://github.com/$repo/releases/download/$version/$file" 2>"$tmp.err"; then
+        mv "$tmp" "$dir/$file"; rm -f "$tmp.err"
       else
-        rm -f "$tmp"
+        [ "$file" = styles.css ] || cat "$tmp.err" >&2
+        rm -f "$tmp" "$tmp.err"
         [ "$file" = styles.css ] || { mp_failed "Obsidian plugin $id: could not download $file"; ok=1; }
       fi
     done
