@@ -10,6 +10,7 @@ All notable changes to MemoryPalace. The format follows [Keep a Changelog](https
 - Core and full profiles for plugins and skills, read from `skills/memory-palace/manifest/`.
 - `doctor.sh` to check every part and list the steps only you can do; `uninstall.sh` to undo what the installer recorded.
 - Safe re-runs, backups of every replaced file, and `--dry-run`.
+- A midnight-palace banner when the installer starts in a colour terminal, and one plain line anywhere else. Set `MP_BANNER=off` to hide it.
 - Maintainer tools: `capture.sh` rebuilds the full profile from a working machine, and `scan.sh` checks files and history for personal data.
 - CI on Ubuntu, Fedora and macOS, with end-to-end installs on all three.
 - Brand, one-page website, install demo, security policy, code of conduct, and issue and pull request templates.
