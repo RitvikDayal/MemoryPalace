@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MemoryPalace - Give Claude Code a memory palace</title>
+<meta name="description" content="Skills, a review workflow, a status line and an Obsidian vault, in one command. For Claude Code on macOS and Linux.">
+<meta property="og:title" content="MemoryPalace - Give Claude Code a memory palace">
+<meta property="og:description" content="Skills, a review workflow, a status line and an Obsidian vault, in one command.">
+<meta property="og:image" content="https://ritvikdayal.github.io/MemoryPalace/assets/social-preview.png">
+<meta property="og:url" content="https://ritvikdayal.github.io/MemoryPalace/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="./"><img src="assets/logo-mark-dark.svg" alt="" width="30" height="25">MemoryPalace</a>
+  <a href="https://github.com/RitvikDayal/MemoryPalace">GitHub</a>
+</header>
+
+<main>
+<section class="wrap hero">
+  <div class="pitch">
+    <h1>Give Claude Code a memory palace.</h1>
+    <p class="lede">Skills, a review workflow, a status line and an Obsidian vault, in one command.</p>
+    <div class="install">
+      <code id="install-line">curl -fsSL https://raw.githubusercontent.com/RitvikDayal/MemoryPalace/main/install.sh | bash</code>
+    </div>
+    <p class="note">macOS and Linux. Asks before touching your terminal or status line.</p>
+  </div>
+
+  <svg id="graph" viewBox="0 0 400 360" role="img" aria-labelledby="graph-title graph-desc">
+    <title id="graph-title">Your memory palace</title>
+    <desc id="graph-desc">A graph with you at the centre, linked to skills, reviews, notes and rules, each linked to smaller notes around the edge.</desc>
+    <g class="edges">
+      <line class="e" style="--d:1" pathLength="1" x1="200" y1="180" x2="95" y2="85"/>
+      <line class="e" style="--d:1" pathLength="1" x1="200" y1="180" x2="310" y2="75"/>
+      <line class="e" style="--d:1" pathLength="1" x1="200" y1="180" x2="85" y2="275"/>
+      <line class="e" style="--d:1" pathLength="1" x1="200" y1="180" x2="315" y2="280"/>
+      <line class="e" style="--d:3" pathLength="1" x1="95" y1="85" x2="40" y2="150"/>
+      <line class="e" style="--d:3" pathLength="1" x1="85" y1="275" x2="40" y2="150"/>
+      <line class="e" style="--d:3" pathLength="1" x1="95" y1="85" x2="200" y2="40"/>
+      <line class="e" style="--d:3" pathLength="1" x1="310" y1="75" x2="200" y2="40"/>
+      <line class="e" style="--d:3" pathLength="1" x1="310" y1="75" x2="370" y2="170"/>
+      <line class="e" style="--d:3" pathLength="1" x1="315" y1="280" x2="370" y2="170"/>
+      <line class="e" style="--d:3" pathLength="1" x1="85" y1="275" x2="205" y2="330"/>
+      <line class="e" style="--d:3" pathLength="1" x1="315" y1="280" x2="205" y2="330"/>
+    </g>
+    <circle class="n you" style="--d:0" cx="200" cy="180" r="16"/>
+    <g class="n mid">
+      <circle style="--d:2" cx="95" cy="85" r="9"/><circle style="--d:2" cx="310" cy="75" r="9"/>
+      <circle style="--d:2" cx="85" cy="275" r="9"/><circle style="--d:2" cx="315" cy="280" r="9"/>
+    </g>
+    <g class="n outer">
+      <circle style="--d:4" cx="40" cy="150" r="4"/><circle style="--d:4" cx="200" cy="40" r="4"/>
+      <circle style="--d:4" cx="370" cy="170" r="4"/><circle style="--d:4" cx="205" cy="330" r="4"/>
+    </g>
+    <g class="labels">
+      <text style="--d:0" x="200" y="214">you</text>
+      <text style="--d:2" x="95" y="67">skills</text>
+      <text style="--d:2" x="310" y="57">reviews</text>
+      <text style="--d:2" x="85" y="301">notes</text>
+      <text style="--d:2" x="315" y="306">rules</text>
+    </g>
+  </svg>
+</section>
+
+<section class="wrap">
+  <h2>What you get</h2>
+  <div class="grid">
+    <div class="block"><h3>Skills and plugins</h3><p>A core or full profile. Core adds the Superpowers, Ponytail and Codex plugins plus review and writing skills; full adds review, browser and design tools.</p></div>
+    <div class="block"><h3>Review workflow</h3><p>The <code>pr-cycle</code> and <code>pr-review</code> skills: plan, build, run a Codex review, then open the PR.</p></div>
+    <div class="block"><h3>Obsidian vault</h3><p>Context files Claude reads every session, 12 vault skills such as <code>/daily</code> and <code>/wrap-up</code>, and four Obsidian plugins already set up.</p></div>
+    <div class="block"><h3>Status line and shell</h3><p>Optional: context and usage limits under the prompt, and a fast zsh setup. Asked before installing.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>See it run</h2>
+  <img class="demo" src="assets/demo.gif" alt="Terminal recording of the one-line install on a fresh Ubuntu machine, followed by the health check." width="856" height="607" loading="lazy">
+</section>
+
+<section class="wrap">
+  <h2>Safe to try</h2>
+  <ul class="safe">
+    <li>Backs up every file it replaces.</li>
+    <li>Running it again changes nothing.</li>
+    <li><code>--dry-run</code> shows every step without doing it.</li>
+    <li>One command uninstalls it.</li>
+    <li>Tested end to end on macOS, Ubuntu and Fedora in CI.</li>
+  </ul>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <span>Made by <a href="https://github.com/RitvikDayal">Ritvik Dayal</a></span>
+  <span>MIT licence</span>
+</footer>
+<script src="graph.js"></script>
+</body>
+</html>
