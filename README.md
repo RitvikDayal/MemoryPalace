@@ -1,12 +1,34 @@
-# MemoryPalace
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
+    <img src="docs/assets/logo-light.svg" alt="MemoryPalace" width="360">
+  </picture>
+</p>
 
-One installer that turns a fresh macOS or Linux machine into a Claude Code power-user setup: an Obsidian vault Claude Code works in every day, the plugins and skills we use for coding and code review, a status line, and a fast zsh terminal. It is also a Claude Code skill, so you can ask Claude to run it for you.
+<h3 align="center">Give Claude Code a memory palace.</h3>
+
+<p align="center">Skills, a review workflow, a status line and an Obsidian vault, in one command.</p>
+
+<p align="center">
+  <a href="https://github.com/RitvikDayal/MemoryPalace/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/RitvikDayal/MemoryPalace/ci.yml?branch=main&style=flat-square&label=CI&labelColor=0d0d0d&color=555555"></a>
+  <a href="https://github.com/RitvikDayal/MemoryPalace/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/RitvikDayal/MemoryPalace?style=flat-square&labelColor=0d0d0d&color=555555"></a>
+  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/github/license/RitvikDayal/MemoryPalace?style=flat-square&labelColor=0d0d0d&color=555555"></a>
+  <img alt="macOS and Linux" src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux-555555?style=flat-square&labelColor=0d0d0d">
+</p>
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/RitvikDayal/MemoryPalace/main/install.sh | bash
 ```
 
-It asks before changing your terminal or status line, backs up every file it replaces, can be re-run safely, and ships an uninstaller.
+<p align="center"><a href="https://ritvikdayal.github.io/MemoryPalace/">Website</a> &middot; <a href="#install">Install options</a> &middot; <a href="#uninstall">Uninstall</a></p>
+
+<p align="center"><img src="docs/assets/graph.svg" alt="A graph with you at the centre, linked to skills, reviews, notes and rules" width="420"></p>
+
+One installer turns a fresh macOS or Linux machine into a Claude Code power-user setup: an Obsidian vault Claude Code works in every day, the plugins and skills used for coding and code review, a status line, and a fast zsh terminal. It is also a Claude Code skill, so you can ask Claude to run it for you. It asks before changing your terminal or status line, backs up every file it replaces, can be re-run safely, and ships an uninstaller.
+
+<p align="center"><img src="docs/assets/demo.gif" alt="Terminal recording of the one-line install on a fresh Ubuntu machine, followed by the health check" width="760"></p>
+
+<p align="center">Made by <a href="https://github.com/RitvikDayal">Ritvik Dayal</a></p>
 
 ## What you get
 
