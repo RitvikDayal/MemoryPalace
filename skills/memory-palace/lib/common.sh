@@ -163,3 +163,21 @@ mp_failed() { MP_FAILURES="$MP_FAILURES$1
 "; mp_warn "failed: $1"; }
 mp_failures() { printf '%s' "${MP_FAILURES%
 }"; }
+
+# Start banner. MP_BANNER=palace|plain|off overrides; auto draws the palace only on a colour UTF-8 terminal.
+mp_banner() {
+  local mode=${MP_BANNER:-auto} loc=${LC_ALL:-${LC_CTYPE:-${LANG:-}}} e
+  if [ "$mode" = auto ]; then
+    mode=plain
+    if [ -t 1 ] && [ -z "${NO_COLOR:-}" ] && [ "${TERM:-dumb}" != dumb ]; then
+      case "$loc" in *[Uu][Tt][Ff]-8* | *[Uu][Tt][Ff]8*) mode=palace ;; esac
+    fi
+  fi
+  case "$mode" in
+    off) ;;
+    palace)
+      e=$(printf '\033')
+      sed -e "s/{b}/${e}[1m/g" -e "s/{0}/${e}[0m/g" -e "s/{\([0-9][0-9]*\)}/${e}[38;5;\1m/g" "$MP_KIT/banner.txt" ;;
+    *) printf '\n  MemoryPalace - Give Claude Code a memory palace.\n\n' ;;
+  esac
+}
