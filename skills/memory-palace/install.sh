@@ -77,6 +77,7 @@ describe_optional() {
   esac
 }
 
+mp_banner
 [ "$MP_DRY_RUN" = 1 ] && mp_info "dry run: nothing will be changed"
 for file in "$MODULES_DIR"/[0-9][0-9]-*.sh; do
   [ -f "$file" ] || continue
