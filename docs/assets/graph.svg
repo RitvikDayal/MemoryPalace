@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" role="img" aria-label="A graph with you at the centre, linked to skills, reviews, notes and rules">
+<rect width="400" height="360" rx="16" fill="#0d0d0d"/>
+    <g stroke="#3d3d3d" stroke-width="1.5">
+      <line x1="200" y1="180" x2="95" y2="85"/>
+      <line x1="200" y1="180" x2="310" y2="75"/>
+      <line x1="200" y1="180" x2="85" y2="275"/>
+      <line x1="200" y1="180" x2="315" y2="280"/>
+      <line x1="95" y1="85" x2="40" y2="150"/>
+      <line x1="85" y1="275" x2="40" y2="150"/>
+      <line x1="95" y1="85" x2="200" y2="40"/>
+      <line x1="310" y1="75" x2="200" y2="40"/>
+      <line x1="310" y1="75" x2="370" y2="170"/>
+      <line x1="315" y1="280" x2="370" y2="170"/>
+      <line x1="85" y1="275" x2="205" y2="330"/>
+      <line x1="315" y1="280" x2="205" y2="330"/>
+    </g>
+    <circle fill="#ffffff" cx="200" cy="180" r="16"/>
+    <g fill="#d9d9d9">
+      <circle cx="95" cy="85" r="9"/><circle cx="310" cy="75" r="9"/>
+      <circle cx="85" cy="275" r="9"/><circle cx="315" cy="280" r="9"/>
+    </g>
+    <g fill="#7a7a7a">
+      <circle cx="40" cy="150" r="4"/><circle cx="200" cy="40" r="4"/>
+      <circle cx="370" cy="170" r="4"/><circle cx="205" cy="330" r="4"/>
+    </g>
+    <g font-family="Menlo, Consolas, monospace" font-size="13" fill="#9a9a9a" text-anchor="middle">
+      <text x="200" y="214">you</text>
+      <text x="95" y="67">skills</text>
+      <text x="310" y="57">reviews</text>
+      <text x="85" y="301">notes</text>
+      <text x="315" y="306">rules</text>
+    </g>
+  </svg>
