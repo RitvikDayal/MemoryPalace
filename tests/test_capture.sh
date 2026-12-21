@@ -127,8 +127,24 @@ test_scan_finds_terms_on_lines_that_are_not_utf8() {
   bash "$K/scan.sh" > /dev/null 2>&1 && fail "term missed in files"
   ( cd "$MP_REPO" && git -c user.name=t -c user.email=t@t.invalid -c commit.gpgsign=false commit -qm e && git rm -q e.md && git -c user.name=t -c user.email=t@t.invalid -c commit.gpgsign=false commit -qm f )
   bash "$K/scan.sh" --history > /dev/null 2>&1 && fail "term missed in history"
+  printf 'caf\351 /home/someone/x\n' > "$MP_REPO/h.md"; git -C "$MP_REPO" add h.md  # mp-scan: allow
+  bash "$K/scan.sh" > /dev/null 2>&1 && fail "home path missed on a line that is not UTF-8"
+  git -C "$MP_REPO" rm -qf h.md
   # A badly encoded term may be matched or refused, never skipped.
   printf 'jos\351\n' > "$MP_PRIVATE_TERMS"; ( cd "$MP_REPO" && printf 'by jos\351\n' > g.md && git add g.md )
   bash "$K/scan.sh" > /dev/null 2>&1 && fail "badly encoded term skipped"
   return 0
+}
+
+test_scan_ignores_case_in_accented_terms() {
+  capture_env
+  export LC_ALL; LC_ALL=$(locale -a 2>/dev/null | grep -iE '^(C|en_US)\.utf-?8$' | head -1)
+  printf 'jos\303\251\n' > "$MP_PRIVATE_TERMS"; ( cd "$MP_REPO" && printf 'JOS\303\211\n' > e.md && git add e.md )
+  bash "$K/scan.sh" > /dev/null 2>&1 && fail "other case of an accented term missed"
+  return 0
+}
+
+test_scan_works_when_your_locale_is_not_installed() {
+  capture_env
+  LC_ALL=xx_XX.UTF-8 bash "$K/scan.sh" > "$SANDBOX/out" 2>&1 || { cat "$SANDBOX/out"; fail "clean repo not reported clean"; }
 }
