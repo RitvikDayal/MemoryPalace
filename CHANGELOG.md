@@ -2,6 +2,13 @@
 
 All notable changes to MemoryPalace. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- `scan.sh` no longer prints "clean" when it could not read everything: no readable git repo, a shallow clone or damaged history with `--history`, a file or private terms list it cannot open, or no temp space. It now says what it could not check and exits 2.
+- `scan.sh` no longer misses a private term on a line that is not valid UTF-8, and no longer scans the repo you happen to be in when its own folder is not in one.
+
 ## [2.0.0] - 2026-12-21
 
 ### Added

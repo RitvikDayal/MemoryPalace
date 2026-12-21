@@ -1,13 +1,20 @@
 #!/bin/bash
-# Personal-data scan for this repo before anything is pushed. Exit 1 on any hit.
+# Personal-data scan for this repo before anything is pushed. Exit 1 on any hit, 2 if anything could not be read.
 # Always checks home-folder paths and common token shapes; with ~/.config/memory-palace/private-terms.txt it also
 # checks your own names and words. --history also scans every commit, author and message, not just current files.
 # A line that must keep a match (a test fixture) ends with: mp-scan: allow
 # scan-allow.txt lists exact phrases the maintainer approved for publishing (their name, links, contact).
 set -uo pipefail
 
+# Work on bytes: in a UTF-8 locale some greps skip a whole line over one badly encoded character.
+# Private terms are searched in your own locale as well, so that capital and small accented letters still match.
+mine=${LC_ALL-}; export LC_ALL=C
+in_my_locale() ( { if [ -n "$mine" ]; then LC_ALL=$mine; else unset LC_ALL; fi; } 2>/dev/null; "$@" )
+
 KIT=$(cd "$(dirname "$0")" && pwd)
-REPO=${MP_REPO:-$(git -C "$KIT" rev-parse --show-toplevel)}
+cannot() { echo "scan: could not check: $1" >&2; exit 2; }
+# An empty REPO would make git scan whatever repo you happen to be in.
+REPO=${MP_REPO:-$(git -C "$KIT" rev-parse --show-toplevel)} && [ -n "$REPO" ] || cannot "git found no repo it can read at $KIT"
 TERMS=${MP_PRIVATE_TERMS:-$HOME/.config/memory-palace/private-terms.txt}
 ALLOW=${MP_SCAN_ALLOW:-$KIT/scan-allow.txt}
 HISTORY=0
@@ -24,14 +31,20 @@ PATTERNS='(/Users|/home)/[A-Za-z0-9._-]+/|sk-ant-[A-Za-z0-9_-]{8,}|xox[abpr]-[A-
 # The repo's own GitHub owner appears in its install URLs and, as a no-reply address, in commit authors;
 # read it from the remote rather than listing it here.
 OWNER=$(git -C "$REPO" remote get-url origin 2>/dev/null | sed -nE 's#.*github\.com[:/]([^/]+)/.*#\1#p')
-terms=$(mktemp)
+terms="" hits="" raw="" err="" kept=""
+trap 'rm -f "$terms" "$hits" "$raw" "$err" "$kept"' EXIT
+{ terms=$(mktemp) && hits=$(mktemp) && raw=$(mktemp) && err=$(mktemp) && kept=$(mktemp); } || cannot "no temp space"
 if [ -s "$TERMS" ]; then
-  grep -v '^[[:space:]]*#' "$TERMS" | sed '/^[[:space:]]*$/d' > "$terms"
+  [ -r "$TERMS" ] || cannot "$TERMS is not readable"
+  grep -av '^[[:space:]]*#' "$TERMS" | sed '/^[[:space:]]*$/d' > "$terms"
 else
   echo "note: no private terms file at $TERMS; checking paths and tokens only" >&2
 fi
 
-own() { if [ -n "$OWNER" ]; then grep -vF -e "$OWNER/" -e "+$OWNER@users.noreply.github.com" || true; else cat; fi; }
+own() { if [ -n "$OWNER" ]; then grep -avF -e "$OWNER/" -e "+$OWNER@users.noreply.github.com" || true; else cat; fi; }
+once() { awk '!seen[$0]++' "$@"; }
+# term_lines [-n] FILE: the lines that hold a private term.
+term_lines() { { grep -a -i -F -f "$terms" "$@"; in_my_locale grep -a -i -F -f "$terms" "$@"; } | once; }
 # Drop approved phrases from a hit, then keep it only if a private term is still left.
 approved() {
   [ -s "$ALLOW" ] || { cat; return; }
@@ -39,28 +52,37 @@ approved() {
     { low = tolower($0); out = $0
       for (i = 1; i <= n; i++) while ((p = index(low, a[i])) > 0) {
         out = substr(out, 1, p - 1) substr(out, p + length(a[i])); low = substr(low, 1, p - 1) substr(low, p + length(a[i])) }
-      print out }' | grep -i -F -f "$terms" || true
+      print out }' > "$kept"
+  term_lines "$kept"
 }
-filter() { grep -v 'mp-scan: allow' | grep -vE "$GENERIC" | own || true; }
-hits=$(mktemp)
-{
-  git -C "$REPO" grep -I -n -E "$PATTERNS" | filter
-  [ -s "$terms" ] && git -C "$REPO" grep -I -n -i -F -f "$terms" | grep -v 'mp-scan: allow' | own | approved
-} >> "$hits" 2>/dev/null
+filter() { grep -av 'mp-scan: allow' | grep -avE "$GENERIC" | own || true; }
+# git grep exits 1 both for "no match" and for a file it could not open, so any complaint counts as a failure.
+git_grep() { git -C "$REPO" grep -I -n "$@"; }
+search_files() {
+  "$@" >> "$raw" 2> "$err"
+  if [ $? -gt 1 ] || [ -s "$err" ]; then cat "$err" >&2; cannot "git could not read every file in $REPO"; fi
+}
+search_files git_grep -E "$PATTERNS"
+filter < "$raw" >> "$hits"
+if [ -s "$terms" ]; then
+  : > "$raw"
+  search_files git_grep -i -F -f "$terms"
+  search_files in_my_locale git_grep -i -F -f "$terms"
+  once "$raw" | grep -av 'mp-scan: allow' | own | approved >> "$hits"
+fi
 
 if [ "$HISTORY" = 1 ]; then
-  {
-    git -C "$REPO" log --all -p --format='commit %H%n%an <%ae> | %cn <%ce>%n%B' | grep -nE "$PATTERNS" | filter | sed 's/^/history:/'
-    [ -s "$terms" ] && git -C "$REPO" log --all -p --format='commit %H%n%an <%ae> | %cn <%ce>%n%B' | grep -n -i -F -f "$terms" | grep -v 'mp-scan: allow' | own | approved | sed 's/^/history:/'
-  } >> "$hits" 2>/dev/null
+  [ "$(git -C "$REPO" rev-parse --is-shallow-repository)" = false ] ||
+    cannot "this clone does not have the full history; run: git fetch --unshallow"
+  git -C "$REPO" log --all -p --format='commit %H%n%an <%ae> | %cn <%ce>%n%B' > "$raw" || cannot "git could not read the full history"
+  grep -anE "$PATTERNS" "$raw" | filter | sed 's/^/history:/' >> "$hits"
+  [ -s "$terms" ] && term_lines -n "$raw" | grep -av 'mp-scan: allow' | own | approved | sed 's/^/history:/' >> "$hits"
 fi
 
 count=$(grep -c . "$hits")
 if [ "$count" -gt 0 ]; then
   echo "scan: $count possible personal-data hits:"
   sed 's/^/  /' "$hits" | head -50
-  rm -f "$terms" "$hits"
   exit 1
 fi
-rm -f "$terms" "$hits"
 echo "scan: clean$([ "$HISTORY" = 1 ] && echo " (files and history)")"

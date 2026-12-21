@@ -75,3 +75,76 @@ test_scan_allow_strips_only_listed_phrases() {
   bash "$K/scan.sh" > /dev/null 2>&1 && fail "unapproved form of a term missed"
   return 0
 }
+
+# A scan that could not read everything must exit 2 and never print "clean".
+assert_not_checked() {
+  bash "$K/scan.sh" ${2:-} > "$SANDBOX/out" 2>&1; assert_eq $? 2 "$1: exit code"
+  grep -q "scan: clean" "$SANDBOX/out" && fail "$1: reported clean"
+  assert_contains "$SANDBOX/out" "could not check"
+}
+
+test_scan_fails_when_git_cannot_read_the_repo() {
+  capture_env
+  good=$MP_REPO; mkdir "$SANDBOX/plain"
+  export MP_REPO="$SANDBOX/plain"; assert_not_checked "not a git repo"; assert_not_checked "not a git repo, history" --history
+  export MP_REPO=$good; stub git 'exit 127'; assert_not_checked "git not working"
+}
+
+test_scan_never_falls_back_to_the_current_repo() {
+  capture_env
+  mkdir "$SANDBOX/kit"; cp "$K/scan.sh" "$K/scan-allow.txt" "$SANDBOX/kit/"; cd "$MP_REPO" || fail "no repo"; unset MP_REPO
+  K="$SANDBOX/kit"; assert_not_checked "kit outside any repo"
+}
+
+test_scan_fails_on_incomplete_history() {
+  capture_env
+  ( cd "$MP_REPO" && echo two > a.md && git -c user.name=t -c user.email=t@t.invalid -c commit.gpgsign=false commit -qam two ) || fail "setup"
+  full=$MP_REPO; git clone -q --depth 1 "file://$full" "$SANDBOX/shallow" || fail "clone"
+  export MP_REPO="$SANDBOX/shallow"; assert_not_checked "shallow clone" --history
+  bash "$K/scan.sh" > /dev/null 2>&1 || fail "files of a shallow clone can still be scanned"
+  export MP_REPO=$full; blob=$(git -C "$full" rev-parse HEAD~1:a.md)
+  rm -f "$full/.git/objects/$(echo "$blob" | cut -c1-2)/$(echo "$blob" | cut -c3-)"
+  assert_not_checked "damaged history" --history
+}
+
+test_scan_fails_when_a_file_cannot_be_opened() {
+  capture_env
+  real=$(command -v git)
+  # What git does for an unreadable file: complain, then exit 1 as if nothing matched.
+  stub git "case \"\$*\" in *' grep '*) echo \"error: failed to stat 'a.md': Permission denied\" >&2; exit 1 ;; esac; exec '$real' \"\$@\""
+  assert_not_checked "unreadable file"
+}
+
+test_scan_fails_without_temp_space() {
+  capture_env
+  stub mktemp 'exit 1'; assert_not_checked "no temp space"
+}
+
+test_scan_finds_terms_on_lines_that_are_not_utf8() {
+  capture_env
+  export LC_ALL; LC_ALL=$(locale -a 2>/dev/null | grep -iE '^(C|en_US)\.utf-?8$' | head -1)
+  ( cd "$MP_REPO" && printf 'caf\351 acme-corp\n' > e.md && git add e.md )
+  bash "$K/scan.sh" > /dev/null 2>&1 && fail "term missed in files"
+  ( cd "$MP_REPO" && git -c user.name=t -c user.email=t@t.invalid -c commit.gpgsign=false commit -qm e && git rm -q e.md && git -c user.name=t -c user.email=t@t.invalid -c commit.gpgsign=false commit -qm f )
+  bash "$K/scan.sh" --history > /dev/null 2>&1 && fail "term missed in history"
+  printf 'caf\351 /home/someone/x\n' > "$MP_REPO/h.md"; git -C "$MP_REPO" add h.md  # mp-scan: allow
+  bash "$K/scan.sh" > /dev/null 2>&1 && fail "home path missed on a line that is not UTF-8"
+  git -C "$MP_REPO" rm -qf h.md
+  # A badly encoded term may be matched or refused, never skipped.
+  printf 'jos\351\n' > "$MP_PRIVATE_TERMS"; ( cd "$MP_REPO" && printf 'by jos\351\n' > g.md && git add g.md )
+  bash "$K/scan.sh" > /dev/null 2>&1 && fail "badly encoded term skipped"
+  return 0
+}
+
+test_scan_ignores_case_in_accented_terms() {
+  capture_env
+  export LC_ALL; LC_ALL=$(locale -a 2>/dev/null | grep -iE '^(C|en_US)\.utf-?8$' | head -1)
+  printf 'jos\303\251\n' > "$MP_PRIVATE_TERMS"; ( cd "$MP_REPO" && printf 'JOS\303\211\n' > e.md && git add e.md )
+  bash "$K/scan.sh" > /dev/null 2>&1 && fail "other case of an accented term missed"
+  return 0
+}
+
+test_scan_works_when_your_locale_is_not_installed() {
+  capture_env
+  LC_ALL=xx_XX.UTF-8 bash "$K/scan.sh" > "$SANDBOX/out" 2>&1 || { cat "$SANDBOX/out"; fail "clean repo not reported clean"; }
+}
