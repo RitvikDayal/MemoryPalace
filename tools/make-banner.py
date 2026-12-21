@@ -58,8 +58,8 @@ centre(y + 1, "▀" * 61, 136)
 for x, w in zip(XS, LABELS):
     centre(y + 2, w, 123, x)
 y += 4
-put(10, y, "Give Claude Code a memory palace.", 15, True)
-put(46, y, "by Ritvik Dayal", 244)
+put(5, y, "Infinite memory for your Claude Code.", 15, True)
+put(45, y, "by Ritvik Dayal", 244)
 
 lines = []
 for row in range(y + 1):

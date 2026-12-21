@@ -6,10 +6,10 @@
   </g>
   <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
     <text x="190" y="140" font-size="36" font-weight="600" fill="#ffffff">MemoryPalace</text>
-    <text x="80" y="290" font-size="66" font-weight="700" fill="#ffffff">Give Claude Code</text>
-    <text x="80" y="366" font-size="66" font-weight="700" fill="#ffffff">a memory palace.</text>
-    <text x="80" y="438" font-size="26" fill="#9a9a9a">Skills, a review workflow, a status line and an</text>
-    <text x="80" y="474" font-size="26" fill="#9a9a9a">Obsidian vault, in one command.</text>
+    <text x="80" y="290" font-size="66" font-weight="700" fill="#ffffff">Infinite memory for</text>
+    <text x="80" y="366" font-size="66" font-weight="700" fill="#ffffff">your Claude Code.</text>
+    <text x="80" y="438" font-size="26" fill="#9a9a9a">Your notes never fill up. Claude reads the ones</text>
+    <text x="80" y="474" font-size="26" fill="#9a9a9a">it needs and picks up where you stopped.</text>
     <text x="80" y="566" font-size="24" fill="#cfcfcf">by Ritvik Dayal</text>
   </g>
   <g transform="translate(800 130) scale(1.1)">

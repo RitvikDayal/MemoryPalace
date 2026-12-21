@@ -178,6 +178,6 @@ mp_banner() {
     palace)
       e=$(printf '\033')
       sed -e "s/{b}/${e}[1m/g" -e "s/{0}/${e}[0m/g" -e "s/{\([0-9][0-9]*\)}/${e}[38;5;\1m/g" "$MP_KIT/banner.txt" ;;
-    *) printf '\n  MemoryPalace - Give Claude Code a memory palace.\n\n' ;;
+    *) printf '\n  MemoryPalace - Infinite memory for your Claude Code.\n\n' ;;
   esac
 }

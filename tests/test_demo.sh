@@ -24,4 +24,5 @@ test_record_demo_shows_the_palace_banner() {
   # The installer draws the palace only in a UTF-8 locale; a bare Ubuntu container has none.
   grep -q 'docker run .*-e LANG=C.UTF-8' "$REPO/tools/record-demo.sh" || fail "recording container has no UTF-8 locale"
   grep -q '▟█████▙' "$REPO/docs/assets/demo.cast" || fail "demo.cast does not show the palace banner"
+  grep -q 'Infinite memory for your Claude Code' "$REPO/docs/assets/demo.cast" || fail "demo.cast shows an old tagline"
 }

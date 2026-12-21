@@ -4,6 +4,10 @@ All notable changes to MemoryPalace. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Changed
+
+- New tagline, "Infinite memory for your Claude Code.", on the website, README, installer banner and social preview, with a line saying what it means. The README also says how MemoryPalace differs from MemPalace.
+
 ### Fixed
 
 - `scan.sh` no longer prints "clean" when it could not read everything: no readable git repo, a shallow clone or damaged history with `--history`, a file or private terms list it cannot open, or no temp space. It now says what it could not check and exits 2.
