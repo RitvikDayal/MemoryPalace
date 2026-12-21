@@ -6,8 +6,8 @@ graph_block() { awk '/<svg id="graph"/,/<\/svg>/' "$SITE/index.html"; }
 test_site_no_external_requests() {
   assert_file "$SITE/index.html"; assert_file "$SITE/style.css"; assert_file "$SITE/graph.js"
   grep -nE '<(script|link|img|source|iframe|video|audio)[^>]*(src|href)="(https?:)?//' "$SITE/index.html" && fail "external request in index.html"
-  grep -nE 'url\((https?:)?//|@import' "$SITE/style.css" && fail "external request in style.css"
-  grep -nE 'fetch\(|XMLHttpRequest|import\(' "$SITE/graph.js" && fail "network call in graph.js"
+  grep -nE 'url\(["'"'"']?(https?:)?//|@import' "$SITE/style.css" && fail "external request in style.css"
+  grep -nE 'https?://|fetch\(|XMLHttpRequest|import\(' "$SITE/graph.js" && fail "network call in graph.js"
   return 0
 }
 
@@ -85,4 +85,11 @@ test_site_fonts_ship_with_licence() {
   grep -oE 'assets/fonts/[a-z-]+\.woff2' "$SITE/style.css" | sort -u > "$SANDBOX/fonts"
   [ -s "$SANDBOX/fonts" ] || fail "no bundled fonts"
   while read -r f; do assert_file "$SITE/$f"; assert_file "$SITE/${f%.woff2}-OFL.txt"; done < "$SANDBOX/fonts"
+}
+
+test_site_falls_back_to_plain_page() {
+  # The tour's styles overlap every scene, so a script that fails to load or start must switch them off.
+  grep -q '<script src="graph.js" onerror="plain()">' "$SITE/index.html" || fail "no fallback when graph.js does not load"
+  grep -q "addEventListener('error', plain)" "$SITE/index.html" || fail "no fallback when graph.js throws"
+  grep -q '\.catch(plain)' "$SITE/graph.js" || fail "no fallback when the tour fails to start"
 }

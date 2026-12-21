@@ -15,8 +15,13 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<!-- The tour needs the script; without it the page stays a plain, readable document. -->
-<script>document.documentElement.className = 'js';</script>
+<!-- The tour needs its script and some height; otherwise the page stays a plain, readable document. -->
+<script>
+  const roomy = matchMedia('(min-height: 550px)');
+  const plain = () => { document.documentElement.className = ''; };
+  if (roomy.matches) document.documentElement.className = 'js';
+  addEventListener('error', plain);
+</script>
 </head>
 <body>
 <main id="tour">
@@ -175,6 +180,6 @@
   <p>It asks before touching your terminal or status line, and <code>--dry-run</code> shows every step without doing it. CI installs it end to end on macOS, Ubuntu and Fedora.</p>
   <form method="dialog"><button class="link">Close</button></form>
 </dialog>
-<script src="graph.js" onerror="document.documentElement.className = ''"></script>
+<script src="graph.js" onerror="plain()"></script>
 </body>
 </html>

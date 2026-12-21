@@ -11,6 +11,8 @@
     cue = $('#cue'),
     says = $$('.say'),
     deep = $$('.room');
+  const root = document.documentElement,
+    touring = () => root.className == 'js';
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Rooms, clockwise from the top left. Their words and names come from the page.
@@ -22,7 +24,7 @@
   const hits = deep.map((d, i) => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'hit';
+    b.className = 'hit js-only';
     b.setAttribute('aria-label', 'Open ' + ROOM[i].title);
     b.onclick = () => dive(i);
     b.onmouseenter = b.onfocus = () => {
@@ -563,12 +565,14 @@
     const R = B * Math.hypot(Math.max(YOU[0], w - YOU[0]), Math.max(YOU[1], h - YOU[1])) * 1.02;
     flip.style.clipPath = `circle(${R}px at ${YOU[0]}px ${YOU[1]}px)`;
   }
+  // On phones the words sit under the room, higher up when the screen is too short for them.
+  const wordsTop = i => Math.min(h * 0.6, h - 72 - (deep[i].offsetHeight - 200));
   function target(i) {
     if (i < 0) return [1, 0, 0];
     if (mode == 1) {
       const r = V[i],
         t = tall ? 70 : 84,
-        b = tall ? h * 0.44 : 86,
+        b = tall ? h * 1.04 - wordsTop(i) : 86,
         k = Math.min((w - (tall ? 28 : 60)) / r[2], (h - t - b) / r[3]);
       return [k, w / 2 - (r[0] + r[2] / 2) * k, t + (h - t - b) / 2 - (r[1] + r[3] / 2) * k];
     }
@@ -584,19 +588,26 @@
       Object.assign(b.style, { left: r[0] + 'px', top: r[1] + 'px', width: r[2] + 'px', height: r[3] + 'px' });
     });
     if (at >= 0) {
-      to = target(at);
       const d = deep[at].style,
         r = V[at];
+      if (tall) d.width = w - 44 + 'px';
+      to = target(at);
       d.right = 'auto';
       d.transform = 'none';
       if (tall) {
         d.left = '22px';
-        d.top = h * 0.6 + 'px';
-        d.width = w - 44 + 'px';
+        d.top = wordsTop(at) + 'px';
       } else if (mode == 1) {
         d.left = r[0] * to[0] + to[1] + 34 + 'px';
         d.top = r[1] * to[0] + to[2] + 30 + 'px';
         d.width = (at == 1 ? Math.min(440, r[2] * to[0] * 0.42) : r[2] * to[0] - 68) + 'px';
+        if (at != NOTES) {
+          // In a short window, fit the graph and its names into whatever the words leave free.
+          const floor = r[1] + r[3],
+            free = floor - (deep[at].offsetTop + deep[at].offsetHeight - to[2]) / to[0],
+            R = Math.min(r[2] * 0.32, r[3] * 0.27, free * 0.43, (r[2] / 2 - 115 / to[0]) / 0.74);
+          RC[at] = [r[0] + r[2] / 2, Math.max(r[1] + r[3] * 0.67, floor - free / 2), R];
+        }
       } else {
         d.left = 'max(44px,8vw)';
         d.top = '50%';
@@ -621,6 +632,8 @@
     ct = 0;
     deep.forEach((d, k) => d.classList.toggle('on', k == i));
     walk.classList.toggle('on', i >= 0);
+    if (i >= 0) walk.setAttribute('aria-label', ROOM[i].title + ' room');
+    if (i >= 0 && was < 0) $('#back').focus({ preventScroll: true });
     if (i < 0 && was >= 0 && !hits[was].hidden) (hits[was].focus({ preventScroll: true }), (hover = -1));
     wake();
   }
@@ -632,9 +645,13 @@
     }
   }
   function tick(n) {
-    const dt = Math.min(50, n - last) / 1000;
+    // A frame can carry a time from before wake() ran, so never step backwards.
+    const dt = Math.max(0, Math.min(50, n - last)) / 1000;
     last = n;
-    if (!w) return;
+    if (!w || !touring()) {
+      awake = false;
+      return;
+    }
     if (intro < 1) intro = Math.min(1, intro + dt / 2.3);
     p = calm ? Math.round(goal) : Math.abs(goal - p) < 0.0004 ? goal : p + (goal - p) * (1 - Math.exp(-dt * 7));
     ct = calm ? 1 : Math.min(1, ct + dt / 1.15);
@@ -671,12 +688,14 @@
       near = k < 3 ? cl(1.25 - Math.abs(p - k) * 5) * (1 - dim) * (k || intro >= 1 ? 1 : 0) : 0;
     if (k < 3) cue.firstChild.textContent = says[k].dataset.next;
     cue.style.opacity = near;
-    cue.style.visibility = near > 0.01 ? 'visible' : 'hidden';
+    cue.style.visibility = near > 0.01 || (k < 3 && document.activeElement == cue) ? 'visible' : 'hidden';
     draw();
+    // Phones show a strip below the stage while the address bar slides away: keep it the same colour.
+    document.body.style.background = p > 1.9 ? '#000' : '';
     if (busy) requestAnimationFrame(tick);
     else awake = false;
   }
-  const span = () => $('#tour').offsetHeight - stage.clientHeight;
+  const span = () => $('#tour').offsetHeight - innerHeight;
   function onScroll() {
     goal = cl(scrollY / span()) * 3;
     if (at >= 0 && Math.abs(scrollY - diveY) > 60) dive(-1);
@@ -684,10 +703,16 @@
   }
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', () => {
-    if (stage.clientWidth == w && stage.clientHeight == h) return;
-    fit();
+    if (!touring()) return;
+    if (stage.clientWidth != w || stage.clientHeight != h) fit();
     onScroll();
   });
+  roomy.onchange = () => {
+    dive(-1);
+    deep.forEach(d => d.removeAttribute('style'));
+    root.className = roomy.matches ? 'js' : '';
+    if (roomy.matches) start();
+  };
   cue.onclick = () => scrollTo({ top: (span() * (Math.round(p) + 1)) / 3, behavior: calm ? 'auto' : 'smooth' });
   $('#back').onclick = () => dive(-1);
   $('#next').onclick = () => dive((at + 1) % 5);
@@ -697,13 +722,18 @@
     if (e.key == 'ArrowRight') dive((at + 1) % 5);
     if (e.key == 'ArrowLeft') dive((at + 4) % 5);
   });
-  document.fonts.ready.then(() => {
+  function start() {
     fit();
     onScroll();
     p = goal;
-    wake();
-    if (!calm) setTimeout(invite, 4200);
-  });
+  }
+  document.fonts.ready
+    .then(() => {
+      if (touring()) start();
+      if (!calm) setTimeout(invite, 4200);
+      requestAnimationFrame(() => removeEventListener('error', plain)); // once the first frame has drawn
+    })
+    .catch(plain);
 
   // Demo and copy buttons
   $$('[data-demo]').forEach(

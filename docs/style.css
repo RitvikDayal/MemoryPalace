@@ -21,6 +21,7 @@ code { font: 0.86em var(--mono); }
 header { display: flex; gap: 28px; align-items: center; padding: 20px 32px 12px; }
 header b { font-weight: 600; margin-right: auto; }
 header a { text-decoration: none; }
+header .link { white-space: nowrap; }
 
 dialog { border: 0; padding: 28px; width: min(920px, 94vw); background: #fff; color: #000; }
 dialog::backdrop { background: rgba(255, 255, 255, 0.88); }
@@ -33,6 +34,8 @@ dialog[open] { animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
 html:not(.js) .js-only, html:not(.js) canvas { display: none; }
 html:not(.js) .say, html:not(.js) .room { max-width: 920px; margin: 0 auto; padding: 32px 24px; }
 html:not(.js) .acts { justify-content: flex-start; }
+html:not(.js) body { background: #fff !important; }
+html:not(.js) .say { opacity: 1 !important; visibility: visible !important; }
 #graph { display: block; width: min(440px, 90vw); margin: 0 auto; }
 #graph .e { stroke: #8a8a8a; stroke-width: 1.5; }
 #graph text { font: 13px var(--mono); text-anchor: middle; }
@@ -41,15 +44,17 @@ html:not(.js) .acts { justify-content: flex-start; }
 .js main { height: 560vh; }
 .js .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #fff; isolation: isolate; }
 .js canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.js #graph, .js .room ul { display: none; }
+.js #graph { display: none; }
+/* The canvas draws these names; the list stays for screen readers. */
+.js .room ul { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
 /* White in "difference" mode turns everything beneath it to its opposite, text included. */
 #flip { position: absolute; inset: 0; z-index: 9; background: #fff; mix-blend-mode: difference; pointer-events: none; will-change: clip-path; clip-path: circle(0); }
 .js header { position: absolute; z-index: 4; inset: 0 0 auto; background: #fff; }
-.js .say { position: absolute; z-index: 2; left: 0; right: 0; text-align: center; padding: 0 24px; pointer-events: none; }
+.js .say { position: absolute; z-index: 2; left: 0; right: 0; text-align: center; padding: 0 24px; pointer-events: none; visibility: hidden; }
 .js .say > * { pointer-events: auto; }
 .js .say p { margin: 0 auto; max-width: 50ch; text-wrap: balance; }
 .js .mid { width: min(38vw, 560px); margin: auto; padding: 0; transform: translateY(-50%); }
-.js #arrive { bottom: 118px; }
+.js #arrive { bottom: 118px; visibility: visible; }
 .js #install { top: 50%; transform: translateY(-50%); }
 .js #install .cmd { border-color: transparent; padding: 20px 24px; margin: 34px auto 26px; }
 .js #install p { margin-bottom: 20px; }
@@ -63,7 +68,7 @@ html:not(.js) .acts { justify-content: flex-start; }
 .js .room p { margin: 0 0 12px; }
 .room code { white-space: nowrap; }
 #walk { position: absolute; z-index: 4; inset: auto 0 30px; display: flex; gap: 32px; justify-content: center; opacity: 0; visibility: hidden; transition: opacity 0.4s, visibility 0.4s; }
-#walk.on { opacity: 1; visibility: visible; }
+#walk.on { opacity: 1; visibility: visible; transition: opacity 0.4s; }
 
 /* The scroll cue: what comes next, and a line that keeps drawing itself downwards. */
 #cue { position: absolute; z-index: 4; left: 50%; bottom: 0; transform: translateX(-50%); padding: 8px 16px 0; white-space: nowrap; }
@@ -81,6 +86,12 @@ html:not(.js) .acts { justify-content: flex-start; }
   .js #arrive { bottom: 92px; }
   .js .room { background: #fff; padding: 14px 0 200px; }
   #cue i { height: 34px; }
+}
+@media (max-width: 385px) {
+  header { gap: 12px; font-size: 14.5px; }
+}
+@media (max-width: 345px) {
+  header [href*="github"] { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before { animation: none !important; transition: none !important; }
