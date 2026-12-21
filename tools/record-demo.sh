@@ -16,7 +16,7 @@ command -v docker > /dev/null || { echo "record-demo: needs Docker" >&2; exit 1;
 THEME=0d0d0d,e6e6e6,1a1a1a,bdbdbd,d0d0d0,e6e6e6,bdbdbd,d0d0d0,bdbdbd,e6e6e6,4d4d4d,bdbdbd,d0d0d0,ffffff,bdbdbd,d0d0d0,bdbdbd,ffffff
 
 TOOLS="$(cd "$(dirname "$0")" && pwd)"
-docker run --rm -t -e BRANCH="$BRANCH" -e THEME="$THEME" -v "$OUT":/out -v "$TOOLS":/tools:ro ubuntu:24.04 bash -c '
+docker run --rm -t -e LANG=C.UTF-8 -e BRANCH="$BRANCH" -e THEME="$THEME" -v "$OUT":/out -v "$TOOLS":/tools:ro ubuntu:24.04 bash -c '
 set -e
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq && apt-get install -y -qq asciinema curl ca-certificates > /dev/null
