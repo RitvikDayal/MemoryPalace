@@ -13,24 +13,32 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<!-- The tour needs the script; without it the page stays a plain, readable document. -->
+<script>document.documentElement.className = 'js';</script>
 </head>
 <body>
-<header class="wrap top">
-  <a class="brand" href="./"><img src="assets/logo-mark-dark.svg" alt="" width="30" height="25">MemoryPalace</a>
-  <a href="https://github.com/RitvikDayal/MemoryPalace">GitHub</a>
-</header>
+<main id="tour">
+<div class="stage">
+  <canvas aria-hidden="true"></canvas>
 
-<main>
-<section class="wrap hero">
-  <div class="pitch">
+  <header>
+    <b>MemoryPalace</b>
+    <a data-demo href="assets/demo.gif">Watch it install</a>
+    <a href="https://github.com/RitvikDayal/MemoryPalace">GitHub</a>
+    <button type="button" class="link js-only" id="copy">Copy install command</button>
+  </header>
+
+  <section class="say" id="arrive" data-next="Scroll to step inside">
     <h1>Give Claude Code a memory palace.</h1>
-    <p class="lede">Skills, a review workflow, a status line and an Obsidian vault, in one command.</p>
-    <div class="install">
+    <p>Skills, a review workflow, a status line and an Obsidian vault, in one command. For macOS and Linux.</p>
+    <div class="cmd">
       <code id="install-line">curl -fsSL https://raw.githubusercontent.com/RitvikDayal/MemoryPalace/main/install.sh | bash</code>
+      <button type="button" class="js-only">Copy</button>
     </div>
-    <p class="note">macOS and Linux. Asks before touching your terminal or status line.</p>
-  </div>
+    <div class="acts"><a class="link" data-demo href="assets/demo.gif">Watch it install</a></div>
+  </section>
 
   <svg id="graph" viewBox="0 0 400 360" role="img" aria-labelledby="graph-title graph-desc">
     <title id="graph-title">Your memory palace</title>
@@ -66,39 +74,107 @@
       <text style="--d:2" x="315" y="306">rules</text>
     </g>
   </svg>
-</section>
 
-<section class="wrap">
-  <h2>What you get</h2>
-  <div class="grid">
-    <div class="block"><h3>Skills and plugins</h3><p>A core or full profile. Core adds the Superpowers, Ponytail and Codex plugins plus review and writing skills; full adds review, browser and design tools.</p></div>
-    <div class="block"><h3>Review workflow</h3><p>The <code>pr-cycle</code> and <code>pr-review</code> skills: plan, build, run a Codex review, then open the PR.</p></div>
-    <div class="block"><h3>Obsidian vault</h3><p>Context files Claude reads every session, 12 vault skills such as <code>/daily</code> and <code>/wrap-up</code>, and four Obsidian plugins already set up.</p></div>
-    <div class="block"><h3>Status line and shell</h3><p>Optional: context and usage limits under the prompt, and a fast zsh setup. Asked before installing.</p></div>
+  <section class="say mid" id="inside" data-next="Scroll to see how they connect">
+    <h2>Every note has a room.</h2>
+    <p class="js-only">Open any room to look inside.</p>
+  </section>
+
+  <div id="rooms">
+  <section class="room">
+    <h2>Rules</h2>
+    <p>Who you are, how you like to work, and every correction you’ve approved. Claude reads the core ones at the start of each session.</p>
+    <ul>
+      <li>about-me</li>
+      <li>preferences</li>
+      <li>core-principles</li>
+      <li>folder-map</li>
+      <li>conventions</li>
+      <li>people</li>
+    </ul>
+    <a href="https://github.com/RitvikDayal/MemoryPalace/tree/main/skills/memory-palace/vault-template/_context">See the files</a>
+  </section>
+  <section class="room">
+    <h2>Notes</h2>
+    <p>Plain Markdown in an Obsidian vault you own. <code>/wrap-up</code> files a session log when you finish.</p>
+    <ul>
+      <li>daily</li>
+      <li>projects</li>
+      <li>people</li>
+      <li>research</li>
+      <li>meetings</li>
+      <li>session-logs</li>
+    </ul>
+    <a href="https://github.com/RitvikDayal/MemoryPalace/tree/main/skills/memory-palace/vault-template">See the vault</a>
+  </section>
+  <section class="room">
+    <h2>Skills</h2>
+    <p>Core adds the Superpowers, Ponytail and Codex plugins plus review and writing skills. Full adds review, browser and design tools.</p>
+    <ul>
+      <li>superpowers</li>
+      <li>ponytail</li>
+      <li>codex</li>
+      <li>de-slop</li>
+      <li>humanizer</li>
+      <li>handoff</li>
+    </ul>
+    <a href="https://github.com/RitvikDayal/MemoryPalace/blob/main/skills/memory-palace/power-user-guide/plugins-and-skills.md">What each one does</a>
+  </section>
+  <section class="room">
+    <h2>Reviews</h2>
+    <p><code>pr-cycle</code> plans, builds and gets a Codex review before the pull request opens.</p>
+    <ul>
+      <li>pr-cycle</li>
+      <li>pr-review</li>
+      <li>codex</li>
+    </ul>
+    <a href="https://github.com/RitvikDayal/MemoryPalace/blob/main/skills/memory-palace/power-user-guide/workflows.md">Read the workflow</a>
+  </section>
+  <section class="room">
+    <h2>Today</h2>
+    <p>A hook runs <code>/daily</code> when you start, so Claude picks up from your recent work.</p>
+    <ul>
+      <li>/daily</li>
+      <li>/standup</li>
+      <li>/meeting-prep</li>
+      <li>/save-note</li>
+      <li>/brain-dump</li>
+      <li>/wrap-up</li>
+    </ul>
+    <a href="https://github.com/RitvikDayal/MemoryPalace/tree/main/skills/memory-palace/vault-template/dot-claude/skills">See the commands</a>
+  </section>
   </div>
-</section>
 
-<section class="wrap">
-  <h2>See it run</h2>
-  <img class="demo" src="assets/demo.gif" alt="Terminal recording of the one-line install on a fresh Ubuntu machine, followed by the health check." width="856" height="607" loading="lazy">
-</section>
+  <section class="say mid" id="links" data-next="Scroll to set it up">
+    <h2>Every room leads to another.</h2>
+    <p>Claude follows the links, and starts each session knowing where you stopped.</p>
+  </section>
 
-<section class="wrap">
-  <h2>Safe to try</h2>
-  <ul class="safe">
-    <li>Backs up every file it replaces.</li>
-    <li>Running it again changes nothing.</li>
-    <li><code>--dry-run</code> shows every step without doing it.</li>
-    <li>One command uninstalls it.</li>
-    <li>Tested end to end on macOS, Ubuntu and Fedora in CI.</li>
-  </ul>
-</section>
+  <section class="say" id="install">
+    <h2>One line sets it up.</h2>
+    <div class="cmd">
+      <code>curl -fsSL https://raw.githubusercontent.com/RitvikDayal/MemoryPalace/main/install.sh | bash</code>
+      <button type="button" class="js-only">Copy</button>
+    </div>
+    <p>It backs up every file it replaces. One command uninstalls it, and your notes stay.</p>
+    <div class="acts"><a class="link" data-demo href="assets/demo.gif">Watch it install</a><a class="link" href="https://github.com/RitvikDayal/MemoryPalace#install">Install options</a></div>
+    <p class="made">Made by <a href="https://github.com/RitvikDayal">Ritvik Dayal</a>. MIT licence.</p>
+  </section>
+
+  <button type="button" class="js-only" id="cue"><span></span><i></i></button>
+  <nav class="js-only" id="walk" aria-label="Rooms">
+    <button type="button" class="link" id="back">Step back out</button>
+    <button type="button" class="link" id="next">Next room</button>
+  </nav>
+  <div class="js-only" id="flip"></div>
+</div>
 </main>
 
-<footer class="wrap foot">
-  <span>Made by <a href="https://github.com/RitvikDayal">Ritvik Dayal</a></span>
-  <span>MIT licence</span>
-</footer>
-<script src="graph.js"></script>
+<dialog aria-label="Install demo">
+  <img src="assets/demo.gif" alt="Terminal recording of the one-line install on a fresh Ubuntu machine, followed by the health check." width="856" height="607" loading="lazy">
+  <p>It asks before touching your terminal or status line, and <code>--dry-run</code> shows every step without doing it. CI installs it end to end on macOS, Ubuntu and Fedora.</p>
+  <form method="dialog"><button class="link">Close</button></form>
+</dialog>
+<script src="graph.js" onerror="document.documentElement.className = ''"></script>
 </body>
 </html>

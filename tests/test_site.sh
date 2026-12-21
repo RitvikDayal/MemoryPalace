@@ -60,3 +60,29 @@ test_readme_images_exist() {
   grep -q 'docs/assets/graph.svg' "$SANDBOX/imgs" || fail "README does not show the graph"
   while read -r p; do [ -e "$REPO/$p" ] || fail "README image missing: $p"; done < "$SANDBOX/imgs"
 }
+
+test_site_room_links_exist_in_repo() {
+  grep -oE 'MemoryPalace/(tree|blob)/main/[^"#]+' "$SITE/index.html" | sed -E 's#MemoryPalace/(tree|blob)/main/##' > "$SANDBOX/links"
+  [ "$(wc -l < "$SANDBOX/links")" -ge 5 ] || fail "expected a repo link in each of the five rooms"
+  while read -r p; do [ -e "$REPO/$p" ] || fail "room links to a missing path: $p"; done < "$SANDBOX/links"
+}
+
+test_site_room_names_are_real() {
+  # Every name listed in a room is a file, folder, plugin, skill or command the kit ships.
+  sed -nE 's#.*<li>([^<]+)</li>.*#\1#p' "$SITE/index.html" > "$SANDBOX/names"
+  [ "$(wc -l < "$SANDBOX/names")" -ge 20 ] || fail "rooms list too few names"
+  find "$K" | sed -E 's#.*/##; s#\.md$##; s#^[0-9]+-##' > "$SANDBOX/kit"
+  sed -nE 's/^(plugin|skill|ownskill) (.*)/\2/p' "$K/manifest/core.txt" | tr ' @/' '\n\n\n' >> "$SANDBOX/kit"
+  while read -r n; do grep -qxF -- "${n#/}" "$SANDBOX/kit" || fail "room names something the kit does not ship: $n"; done < "$SANDBOX/names"
+}
+
+test_site_tells_people_to_scroll() {
+  [ "$(grep -c 'data-next="Scroll to ' "$SITE/index.html")" -eq 3 ] || fail "each scene but the last needs a scroll cue"
+  grep -q 'id="cue"' "$SITE/index.html" || fail "no scroll cue"
+}
+
+test_site_fonts_ship_with_licence() {
+  grep -oE 'assets/fonts/[a-z-]+\.woff2' "$SITE/style.css" | sort -u > "$SANDBOX/fonts"
+  [ -s "$SANDBOX/fonts" ] || fail "no bundled fonts"
+  while read -r f; do assert_file "$SITE/$f"; assert_file "$SITE/${f%.woff2}-OFL.txt"; done < "$SANDBOX/fonts"
+}
