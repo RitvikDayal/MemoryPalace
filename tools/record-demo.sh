@@ -16,7 +16,7 @@ command -v docker > /dev/null || { echo "record-demo: needs Docker" >&2; exit 1;
 THEME=0d0d0d,e6e6e6,1a1a1a,bdbdbd,d0d0d0,e6e6e6,bdbdbd,d0d0d0,bdbdbd,e6e6e6,4d4d4d,bdbdbd,d0d0d0,ffffff,bdbdbd,d0d0d0,bdbdbd,ffffff
 
 TOOLS="$(cd "$(dirname "$0")" && pwd)"
-docker run --rm -t -e LANG=C.UTF-8 -e BRANCH="$BRANCH" -e THEME="$THEME" -v "$OUT":/out -v "$TOOLS":/tools:ro ubuntu:24.04 bash -c '
+docker run --rm -t -e LANG=C.UTF-8 -e TERM=xterm-256color -e BRANCH="$BRANCH" -e THEME="$THEME" -v "$OUT":/out -v "$TOOLS":/tools:ro ubuntu:24.04 bash -c '
 set -e
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq && apt-get install -y -qq asciinema curl ca-certificates > /dev/null
@@ -25,6 +25,7 @@ curl -fsSL -o /usr/local/bin/agg "https://github.com/asciinema/agg/releases/down
 chmod +x /usr/local/bin/agg
 cd /root
 asciinema rec -q --overwrite --idle-time-limit 2 --cols 100 --rows 30 -c "bash /tools/demo-session.sh" /out/demo.cast
-agg --theme "$THEME" --speed 2 --font-size 14 /out/demo.cast /out/demo.gif
+python3 /tools/trim-demo.py /out/demo.cast
+agg --theme "$THEME" --idle-time-limit 5 --speed 2 --font-size 14 /out/demo.cast /out/demo.gif
 '
 ls -l "$OUT/demo.cast" "$OUT/demo.gif"

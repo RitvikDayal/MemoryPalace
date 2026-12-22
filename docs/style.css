@@ -91,6 +91,7 @@ html:not(.js) .say { opacity: 1 !important; visibility: visible !important; }
   header { gap: 12px; font-size: 14.5px; }
 }
 @media (max-width: 345px) {
+  h1 { font-size: 2.1rem; }
   header [href*="github"] { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {

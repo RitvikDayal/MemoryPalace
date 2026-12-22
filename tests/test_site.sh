@@ -36,8 +36,8 @@ test_site_install_line_matches_readme() {
 }
 
 test_site_copy_is_verbatim() {
-  grep -q '<h1>Give Claude Code a memory palace.</h1>' "$SITE/index.html" || fail "tagline is not the <h1>"
-  site_text | grep -qF 'Skills, a review workflow, a status line and an Obsidian vault, in one command.' || fail "second line missing"
+  grep -q '<h1>Infinite memory for your Claude Code.</h1>' "$SITE/index.html" || fail "tagline is not the <h1>"
+  site_text | grep -qF 'Your notes never fill up. Claude reads the ones it needs and picks up where you stopped.' || fail "second line missing"
   site_text | grep -qF 'Made by Ritvik Dayal' || fail "author line missing"
 }
 

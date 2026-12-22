@@ -5,9 +5,9 @@
   </picture>
 </p>
 
-<h3 align="center">Give Claude Code a memory palace.</h3>
+<h3 align="center">Infinite memory for your Claude Code.</h3>
 
-<p align="center">Skills, a review workflow, a status line and an Obsidian vault, in one command.</p>
+<p align="center">Your notes never fill up. Claude reads the ones it needs and picks up where you stopped.<br>Skills, a review workflow, a status line and an Obsidian vault, in one command.</p>
 
 <p align="center">
   <a href="https://github.com/RitvikDayal/MemoryPalace/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/RitvikDayal/MemoryPalace/ci.yml?branch=main&style=flat-square&label=CI&labelColor=0d0d0d&color=555555"></a>
@@ -25,6 +25,10 @@ curl -fsSL https://raw.githubusercontent.com/RitvikDayal/MemoryPalace/main/insta
 <p align="center"><img src="docs/assets/graph.svg" alt="A graph with you at the centre, linked to skills, reviews, notes and rules" width="420"></p>
 
 One installer turns a fresh macOS or Linux machine into a Claude Code power-user setup: an Obsidian vault Claude Code works in every day, the plugins and skills used for coding and code review, a status line, and a fast zsh terminal. It is also a Claude Code skill, so you can ask Claude to run it for you. It asks before changing your terminal or status line, backs up every file it replaces, can be re-run safely, and ships an uninstaller.
+
+The memory is a folder of plain Markdown notes you can open, edit and keep. It has no size limit: Claude reads a few core files every session and opens the rest when it needs them.
+
+> **Looking for MemPalace?** [MemPalace](https://github.com/MemPalace/mempalace) is a separate project that stores your conversation history and searches it. MemoryPalace sets up your whole Claude Code machine and remembers through notes you can read. The two are not affiliated.
 
 <p align="center"><img src="docs/assets/demo.gif" alt="Terminal recording of the one-line install on a fresh Ubuntu machine, followed by the health check" width="760"></p>
 

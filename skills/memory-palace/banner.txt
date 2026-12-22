@@ -20,5 +20,5 @@
   {136}▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀{0}
        {123}skills     reviews      you       notes      rules{0}
 
-          {b}{15}Give Claude Code a memory palace.   {0}{244}by Ritvik Dayal{0}
+     {b}{15}Infinite memory for your Claude Code.   {0}{244}by Ritvik Dayal{0}
 
